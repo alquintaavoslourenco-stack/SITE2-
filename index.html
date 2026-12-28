@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quinta dos Avós Lourenço · Alojamento Rural na Sertã</title>
+  <meta name="description" content="Refúgio tranquilo na Sertã, rodeado de natureza e tradição desde 1853. Alojamento Local 135447/AL.">
+
+  <!-- Google Fonts: Playfair Display (títulos elegantes) e Inter (leitura limpa) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            olive: {
+              900: '#232B1E',
+              800: '#2F3A28',
+              700: '#3D4B34',
+              600: '#506144',
+              100: '#EBF0E6',
+              50: '#F5F7F2',
+            },
+            cream: {
+              50: '#FAF8F4',
+              100: '#F3EFE6',
+              200: '#E6DFD1',
+            },
+            earth: {
+              700: '#6B4F3A',
+              600: '#826147',
+              100: '#EFE8E1',
+            },
+            gold: {
+              500: '#C59B43',
+              400: '#D4AF5A',
+              100: '#F8F1DF',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Regras de base e suavização de scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #FAF8F4;
+      color: #232B1E;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Transição suave para o carrossel de testemunhos */
+    .slide-fade {
+      animation: fadeIn 0.35s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Aspeto de fundo elegante para o Hero com textura rural subtil */
+    .hero-bg {
+      background:
+        linear-gradient(180deg, rgba(35, 43, 30, 0.78) 0%, rgba(35, 43, 30, 0.60) 55%, rgba(35, 43, 30, 0.85) 100%),
+        radial-gradient(circle at 20% 30%, rgba(197, 155, 67, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 80% 70%, rgba(107, 79, 58, 0.35) 0%, transparent 50%),
+        linear-gradient(135deg, #2F3A28 0%, #3D4B34 45%, #5A4636 100%);
+    }
+
+    /* Garantia de proporção fixa na galeria para evitar saltos de layout (CLS) */
+    .gallery-card-media {
+      aspect-ratio: 4 / 3;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-olive-700 selection:text-white">
+
+  <!-- ===================== Cabeçalho Fixo ===================== -->
+  <header class="sticky top-0 z-50 bg-cream-50/95 backdrop-blur-md border-b border-cream-200 transition-shadow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logótipo em texto + ícone discreto -->
+        <a href="#inicio" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-full bg-olive-800 text-gold-400 flex items-center justify-center shadow-sm group-hover:bg-olive-700 transition">
+            <!-- Ícone minimalista de árvore/oliveira -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22v-7"/>
+              <path d="M12 15c-4.5 0-7-3-7-6.5C5 5.5 8 2 12 2s7 3.5 7 6.5c0 3.5-2.5 6.5-7 6.5z"/>
+              <path d="M8.5 18h7"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="font-serif font-bold text-lg sm:text-xl text-olive-900 block">Quinta dos Avós Lourenço</span>
+            <span class="text-[11px] uppercase tracking-[0.18em] text-earth-600 font-medium hidden sm:block">Sertã · Desde 1853</span>
+          </div>
+        </a>
+
+        <!-- Navegação Desktop -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Navegação principal">
+          <a href="#inicio" data-i18n="nav_home" class="px-3 py-2 rounded-lg text-sm font-medium text-olive-900 hover:bg-olive-100/70 transition">Início</a>
+          <a href="#sobre" data-i18n="nav_about" class="px-3 py-2 rounded-lg text-sm font-medium text-olive-900 hover:bg-olive-100/70 transition">Sobre</a>
+          <a href="#galeria" data-i18n="nav_gallery" class="px-3 py-2 rounded-lg text-sm font-medium text-olive-900 hover:bg-olive-100/70 transition">Galeria</a>
+          <a href="#contactos" data-i18n="nav_contact" class="px-3 py-2 rounded-lg text-sm font-medium text-olive-900 hover:bg-olive-100/70 transition">Contactos</a>
+          <a href="#reservas" data-i18n="nav_book" class="ml-2 px-4 py-2 rounded-full text-sm font-semibold bg-olive-800 text-cream-50 hover:bg-olive-700 shadow-sm transition">Reservas</a>
+        </nav>
+
+        <!-- Alternador PT/EN + Botão Menu Mobile -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="inline-flex items-center rounded-full bg-cream-200/80 p-1 text-xs font-semibold" role="group" aria-label="Idioma">
+            <button id="btn-lang-pt" type="button" class="px-2.5 py-1 rounded-full bg-olive-800 text-white transition">PT</button>
+            <button id="btn-lang-en" type="button" class="px-2.5 py-1 rounded-full text-olive-900 hover:text-olive-700 transition">EN</button>
+          </div>
+          <button id="mobile-menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" class="md:hidden p-2 rounded-lg text-olive-900 hover:bg-olive-100 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Mobile -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-cream-200">
+        <div class="flex flex-col gap-1">
+          <a href="#inicio" data-i18n="nav_home" class="mobile-link px-3 py-2.5 rounded-lg text-base font-medium text-olive-900 hover:bg-olive-100">Início</a>
+          <a href="#sobre" data-i18n="nav_about" class="mobile-link px-3 py-2.5 rounded-lg text-base font-medium text-olive-900 hover:bg-olive-100">Sobre</a>
+          <a href="#galeria" data-i18n="nav_gallery" class="mobile-link px-3 py-2.5 rounded-lg text-base font-medium text-olive-900 hover:bg-olive-100">Galeria</a>
+          <a href="#contactos" data-i18n="nav_contact" class="mobile-link px-3 py-2.5 rounded-lg text-base font-medium text-olive-900 hover:bg-olive-100">Contactos</a>
+          <a href="#reservas" data-i18n="nav_book" class="mobile-link mt-1 px-3 py-2.5 rounded-full text-center text-base font-semibold bg-olive-800 text-white">Reservas</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== Hero Section ===================== -->
+    <section id="inicio" class="hero-bg relative text-cream-50 py-20 sm:py-28 lg:py-32 px-4 overflow-hidden">
+      <div class="max-w-4xl mx-auto text-center relative z-10">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream-50/15 backdrop-blur-sm border border-gold-400/40 text-gold-100 text-xs sm:text-sm font-medium tracking-wide mb-6">
+          <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+          <span data-i18n="hero_badge">Alojamento Local · 135447/AL</span>
+        </span>
+
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight mb-5">
+          Quinta dos Avós Lourenço
+        </h1>
+
+        <p data-i18n="hero_subtitle" class="text-lg sm:text-xl text-cream-100/95 max-w-2xl mx-auto leading-relaxed mb-9 font-light">
+          Refúgio tranquilo na Sertã, rodeado de natureza e tradição desde 1853.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+          <a href="#reservas" data-i18n="hero_cta_primary" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gold-500 hover:bg-gold-400 text-olive-900 font-semibold shadow-lg transition transform hover:-translate-y-0.5">
+            Ver disponibilidade / Simular estadia
+          </a>
+          <a href="#sobre" data-i18n="hero_cta_secondary" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/30 text-white font-medium transition">
+            Conhecer a história
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Faixa de Dados-Chave ===================== -->
+    <section aria-label="Dados-chave da propriedade" class="relative z-20 -mt-8 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-lg border border-cream-200 p-5 sm:p-6 grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 shrink-0 rounded-xl bg-olive-50 text-olive-700 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5V19h18v-8.5M3 10.5L5.5 6h13L21 10.5M3 10.5h18M7 14h2m6 0h2"/>
+            </svg>
+          </div>
+          <div>
+            <p data-i18n="key_rooms_title" class="font-semibold text-sm sm:text-base text-olive-900">4 Quartos Luminosos</p>
+            <p data-i18n="key_rooms_sub" class="text-xs text-earth-600">Conforto moderno e A/C</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 shrink-0 rounded-xl bg-olive-50 text-olive-700 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 22v-7m0 0c-4 0-6.5-2.5-6.5-5.5C5.5 6 8.5 3 12 3s6.5 3 6.5 6.5c0 3-2.5 5.5-6.5 5.5z"/>
+            </svg>
+          </div>
+          <div>
+            <p data-i18n="key_land_title" class="font-semibold text-sm sm:text-base text-olive-900">5 Hectares Cercados</p>
+            <p data-i18n="key_land_sub" class="text-xs text-earth-600">Natureza, paz e privacidade</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 shrink-0 rounded-xl bg-olive-50 text-olive-700 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 13.5c-2.5 0-4.5 1.8-4.5 4 0 1.4 1.1 2.5 2.5 2.5h4c1.4 0 2.5-1.1 2.5-2.5 0-2.2-2-4-4.5-4zM8.5 9.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm10 0a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM12 8a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm4 0a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/>
+            </svg>
+          </div>
+          <div>
+            <p data-i18n="key_pets_title" class="font-semibold text-sm sm:text-base text-olive-900">100% Pet-Friendly</p>
+            <p data-i18n="key_pets_sub" class="text-xs text-earth-600">Sem taxa extra</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 shrink-0 rounded-xl bg-olive-50 text-olive-700 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 11h12v4a6 6 0 01-12 0v-4zm12 1h2a2 2 0 110 4h-2M8 7c0-1 1-1.5 1-2.5M12 7c0-1 1-1.5 1-2.5"/>
+            </svg>
+          </div>
+          <div>
+            <p data-i18n="key_breakfast_title" class="font-semibold text-sm sm:text-base text-olive-900">Pequeno-almoço caseiro</p>
+            <p data-i18n="key_breakfast_sub" class="text-xs text-earth-600">Pão fresco e produtos locais</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Destaques ===================== -->
+    <section class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+      <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+        <div class="bg-white rounded-2xl p-7 border border-cream-200 shadow-sm hover:shadow-md transition">
+          <div class="w-11 h-11 rounded-full bg-earth-100 text-earth-700 flex items-center justify-center mb-5 font-serif text-xl font-bold">1</div>
+          <h3 data-i18n="feat1_title" class="font-serif text-xl font-bold text-olive-900 mb-2">Conforto e Tradição</h3>
+          <p data-i18n="feat1_text" class="text-sm leading-relaxed text-earth-700">Cozinha equipada, sala de jantar com lareira, quartos luminosos e ambiente rústico cuidadosamente restaurado com comodidades atuais.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-7 border border-cream-200 shadow-sm hover:shadow-md transition">
+          <div class="w-11 h-11 rounded-full bg-olive-100 text-olive-700 flex items-center justify-center mb-5 font-serif text-xl font-bold">2</div>
+          <h3 data-i18n="feat2_title" class="font-serif text-xl font-bold text-olive-900 mb-2">Natureza em 5 hectares</h3>
+          <p data-i18n="feat2_text" class="text-sm leading-relaxed text-earth-700">Oliveiras, árvores de fruto, equipamentos agrícolas tradicionais e animais adoráveis que compõem um cenário rural autêntico.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-7 border border-cream-200 shadow-sm hover:shadow-md transition">
+          <div class="w-11 h-11 rounded-full bg-gold-100 text-earth-700 flex items-center justify-center mb-5 font-serif text-xl font-bold">3</div>
+          <h3 data-i18n="feat3_title" class="font-serif text-xl font-bold text-olive-900 mb-2">Sustentabilidade</h3>
+          <p data-i18n="feat3_text" class="text-sm leading-relaxed text-earth-700">Compromisso com práticas responsáveis, respeito pela comunidade local e produção de azeite e mel biológicos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Testemunhos Melhorados ===================== -->
+    <section id="testemunhos" class="py-16 sm:py-20 bg-cream-100 border-y border-cream-200 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <p data-i18n="reviews_eyebrow" class="text-xs uppercase tracking-[0.2em] text-earth-600 font-semibold mb-2">Avaliações Reais</p>
+        <h2 data-i18n="reviews_title" class="font-serif text-3xl sm:text-4xl font-bold text-olive-900 mb-6">O que dizem os nossos hóspedes</h2>
+
+        <!-- Dois selos compactados lado a lado numa única linha -->
+        <div class="flex flex-wrap items-center justify-center gap-3 mb-10">
+          <a href="https://www.airbnb.pt/rooms/875560493639889462" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-cream-200 shadow-sm text-sm font-medium text-olive-900 hover:border-gold-500 transition">
+            <span class="text-gold-500">★</span>
+            <span><strong>4,97/5</strong> · +60 avaliações · <span class="text-earth-600">Airbnb</span></span>
+          </a>
+          <a href="https://www.booking.com/hotel/pt/quinta-dos-avos-lourenco.pt-pt.html" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-cream-200 shadow-sm text-sm font-medium text-olive-900 hover:border-gold-500 transition">
+            <span class="text-gold-500">★</span>
+            <span><strong>9,4/10</strong> · +20 avaliações · <span class="text-earth-600">Booking</span></span>
+          </a>
+        </div>
+
+        <!-- Card de 1 testemunho em destaque + setas + contador numérico -->
+        <div class="relative bg-white rounded-3xl shadow-md border border-cream-200 px-6 sm:px-14 py-10 sm:py-12 min-h-[240px] flex flex-col justify-center">
+          <button id="review-prev" type="button" aria-label="Testemunho anterior"
+                  class="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-cream-50 hover:bg-olive-100 border border-cream-200 text-olive-900 items-center justify-center transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+
+          <div id="review-stage" class="slide-fade">
+            <div class="text-gold-500 text-xl tracking-widest mb-4" aria-hidden="true">★★★★★</div>
+            <blockquote id="review-text" class="font-serif italic text-lg sm:text-xl text-olive-900 leading-relaxed max-w-2xl mx-auto mb-5"></blockquote>
+            <p id="review-author" class="text-sm font-medium text-earth-600"></p>
+          </div>
+
+          <button id="review-next" type="button" aria-label="Próximo testemunho"
+                  class="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-cream-50 hover:bg-olive-100 border border-cream-200 text-olive-900 items-center justify-center transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <!-- Controlos mobile + Contador numérico limpo (1 / 13) -->
+        <div class="flex items-center justify-center gap-4 mt-6">
+          <button id="review-prev-mobile" type="button" aria-label="Anterior"
+                  class="sm:hidden w-10 h-10 rounded-full bg-white border border-cream-200 text-olive-900 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+
+          <span id="review-counter" class="inline-block px-4 py-1.5 rounded-full bg-white border border-cream-200 text-xs font-semibold tracking-wider text-olive-800 shadow-sm">
+            1 / 13
+          </span>
+
+          <button id="review-next-mobile" type="button" aria-label="Próximo"
+                  class="sm:hidden w-10 h-10 rounded-full bg-white border border-cream-200 text-olive-900 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <!-- Botão contextual -->
+        <div class="mt-8">
+          <a href="#reservas" data-i18n="reviews_cta" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-olive-800 hover:bg-olive-700 text-white text-sm font-semibold shadow-sm transition">
+            Ver disponibilidade
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Secção Sobre (blocos curtos) ===================== -->
+    <section id="sobre" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p data-i18n="about_eyebrow" class="text-xs uppercase tracking-[0.2em] text-earth-600 font-semibold mb-2">A Nossa História</p>
+        <h2 data-i18n="about_title" class="font-serif text-3xl sm:text-4xl font-bold text-olive-900 mb-3">Sobre a Quinta dos Avós Lourenço</h2>
+        <p data-i18n="about_intro" class="text-earth-700 text-base">Um legado familiar transformado em partilha, onde a autenticidade do campo se encontra com o conforto de hoje.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
+        <article class="bg-white rounded-2xl p-7 border border-cream-200 shadow-sm flex flex-col">
+          <span class="inline-block w-fit px-3 py-1 rounded-full bg-gold-100 text-earth-700 text-xs font-semibold mb-4">1853</span>
+          <h3 data-i18n="about1_title" class="font-serif text-2xl font-bold text-olive-900 mb-2">Desde 1853</h3>
+          <p data-i18n="about1_text" class="text-sm sm:text-base text-earth-700 leading-relaxed">Erguida pelo trisavô Agostinho entre as colinas verdes da Sertã, a quinta passou de geração em geração mantendo viva a hospitalidade dos Avós Lourenço.</p>
+        </article>
+
+        <article class="bg-white rounded-2xl p-7 border border-cream-200 shadow-sm flex flex-col">
+          <span class="inline-block w-fit px-3 py-1 rounded-full bg-olive-100 text-olive-800 text-xs font-semibold mb-4" data-i18n="about2_badge">Casa Principal</span>
+          <h3 data-i18n="about2_title" class="font-serif text-2xl font-bold text-olive-900 mb-2">A Casa Restaurada</h3>
+          <p data-i18n="about2_text" class="text-sm sm:text-base text-earth-700 leading-relaxed">Quatro quartos luminosos, sala com lareira e cozinha totalmente equipada — o charme rústico da pedra e da madeira aliado ao conforto moderno e A/C.</p>
+        </article>
+
+        <article class="bg-white rounded-2xl p-7 border border-cream-200 shadow-sm flex flex-col">
+          <span class="inline-block w-fit px-3 py-1 rounded-full bg-earth-100 text-earth-700 text-xs font-semibold mb-4" data-i18n="about3_badge">Vida no Campo</span>
+          <h3 data-i18n="about3_title" class="font-serif text-2xl font-bold text-olive-900 mb-2">Animais & Natureza</h3>
+          <p data-i18n="about3_text" class="text-sm sm:text-base text-earth-700 leading-relaxed">Oliveiras, trilhos até ao rio e os nossos amigos de quatro patas — incluindo o burro Uva e os porcos Elvis e Shakira — num terreno amplo e totalmente cercado.</p>
+        </article>
+
+        <article class="bg-white rounded-2xl p-7 border border-cream-200 shadow-sm flex flex-col">
+          <span class="inline-block w-fit px-3 py-1 rounded-full bg-gold-100 text-earth-700 text-xs font-semibold mb-4" data-i18n="about4_badge">Sabores Locais</span>
+          <h3 data-i18n="about4_title" class="font-serif text-2xl font-bold text-olive-900 mb-2">Pequeno-almoço Caseiro</h3>
+          <p data-i18n="about4_text" class="text-sm sm:text-base text-earth-700 leading-relaxed">Manhãs que começam com pão quentinho ao portão e produtos regionais, para saborear com calma dentro de casa ou ao ar livre sobre o relvado.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== Secção Galeria Filtrável ===================== -->
+    <section id="galeria" class="py-16 sm:py-20 bg-cream-100 border-y border-cream-200 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <p data-i18n="gallery_eyebrow" class="text-xs uppercase tracking-[0.2em] text-earth-600 font-semibold mb-2">Explorar</p>
+          <h2 data-i18n="gallery_title" class="font-serif text-3xl sm:text-4xl font-bold text-olive-900 mb-3">Galeria da Quinta</h2>
+          <p data-i18n="gallery_sub" class="text-sm sm:text-base text-earth-700">Pré-visualização organizada por zonas, com proporção fixa 4:3 para carregamento sem saltos visuais.</p>
+        </div>
+
+        <!-- Filtros por categoria -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-10" role="tablist" aria-label="Filtros da galeria">
+          <button type="button" data-filter="all" data-i18n="filter_all" class="gallery-filter active px-4 py-2 rounded-full text-sm font-semibold bg-olive-800 text-white shadow-sm transition">Todas</button>
+          <button type="button" data-filter="casa" data-i18n="filter_house" class="gallery-filter px-4 py-2 rounded-full text-sm font-medium bg-white text-olive-900 border border-cream-200 hover:border-olive-600 transition">Casa & Quartos</button>
+          <button type="button" data-filter="exterior" data-i18n="filter_outdoor" class="gallery-filter px-4 py-2 rounded-full text-sm font-medium bg-white text-olive-900 border border-cream-200 hover:border-olive-600 transition">Exterior & Animais</button>
+          <button type="button" data-filter="pequeno" data-i18n="filter_breakfast" class="gallery-filter px-4 py-2 rounded-full text-sm font-medium bg-white text-olive-900 border border-cream-200 hover:border-olive-600 transition">Pequeno-almoço</button>
+        </div>
+
+        <!-- Grelha com aspect-ratio fixo 4/3 -->
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Cartões renderizados via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Simulador de Reservas ===================== -->
+    <section id="reservas" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <p data-i18n="book_eyebrow" class="text-xs uppercase tracking-[0.2em] text-earth-600 font-semibold mb-2">Reserva Direta</p>
+        <h2 data-i18n="book_title" class="font-serif text-3xl sm:text-4xl font-bold text-olive-900 mb-3">Simular estadia & Reservar</h2>
+        <p data-i18n="book_sub" class="text-earth-700 text-sm sm:text-base">Escolha as suas datas para ver o valor estimado e enviar o pedido diretamente pelo WhatsApp.</p>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-lg border border-cream-200 overflow-hidden grid lg:grid-cols-5">
+        <!-- Formulário (3 colunas) -->
+        <form id="booking-form" class="p-6 sm:p-8 lg:col-span-3 space-y-5">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="checkin" data-i18n="label_checkin" class="block text-xs font-semibold uppercase tracking-wider text-earth-600 mb-1.5">Check-in</label>
+              <input id="checkin" type="date" value="2026-12-28" class="w-full px-4 py-3 rounded-xl border border-cream-200 bg-cream-50 text-olive-900 focus:outline-none focus:ring-2 focus:ring-olive-600">
+            </div>
+            <div>
+              <label for="checkout" data-i18n="label_checkout" class="block text-xs font-semibold uppercase tracking-wider text-earth-600 mb-1.5">Check-out</label>
+              <input id="checkout" type="date" value="2026-12-29" class="w-full px-4 py-3 rounded-xl border border-cream-200 bg-cream-50 text-olive-900 focus:outline-none focus:ring-2 focus:ring-olive-600">
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="adults" data-i18n="label_adults" class="block text-xs font-semibold uppercase tracking-wider text-earth-600 mb-1.5">Adultos</label>
+              <select id="adults" class="w-full px-4 py-3 rounded-xl border border-cream-200 bg-cream-50 text-olive-900 focus:outline-none focus:ring-2 focus:ring-olive-600">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+              </select>
+            </div>
+            <div>
+              <label for="children" data-i18n="label_children" class="block text-xs font-semibold uppercase tracking-wider text-earth-600 mb-1.5">Crianças (0–4 anos)</label>
+              <select id="children" class="w-full px-4 py-3 rounded-xl border border-cream-200 bg-cream-50 text-olive-900 focus:outline-none focus:ring-2 focus:ring-olive-600">
+                <option value="0" selected>0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Opção de Animais de Estimação -->
+          <label class="flex items-center gap-3 p-4 rounded-xl bg-olive-50 border border-olive-100 cursor-pointer hover:bg-olive-100/70 transition">
+            <input id="pets" type="checkbox" class="w-5 h-5 rounded accent-olive-800">
+            <div>
+              <span data-i18n="label_pets" class="block text-sm font-semibold text-olive-900">Trago animais de estimação</span>
+              <span data-i18n="label_pets_sub" class="block text-xs text-earth-600">Grátis · Terreno amplo e totalmente cercado</span>
+            </div>
+          </label>
+
+          <!-- Bloco de confiança -->
+          <div class="pt-2 flex flex-wrap gap-x-4 gap-y-2 text-xs text-olive-800 font-medium">
+            <span class="inline-flex items-center gap-1.5">✓ <span data-i18n="trust_price">Melhor preço garantido em reserva direta</span></span>
+            <span class="inline-flex items-center gap-1.5">✓ <span data-i18n="trust_whatsapp">Resposta rápida via WhatsApp</span></span>
+            <span class="inline-flex items-center gap-1.5">✓ <span data-i18n="trust_cancel">Cancelamento flexível</span></span>
+          </div>
+        </form>
+
+        <!-- Resumo e CTA WhatsApp (2 colunas) -->
+        <div class="bg-olive-900 text-cream-50 p-6 sm:p-8 lg:col-span-2 flex flex-col justify-between">
+          <div>
+            <h3 data-i18n="summary_title" class="font-serif text-xl font-bold text-white mb-5">Resumo da Simulação</h3>
+
+            <div class="space-y-3 text-sm border-b border-white/15 pb-5 mb-5">
+              <div class="flex justify-between">
+                <span class="text-cream-100/80" data-i18n="summary_duration">Estadia</span>
+                <span id="summary-nights" class="font-semibold text-white">1 noite</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-cream-100/80" data-i18n="summary_guests">Hóspedes</span>
+                <span id="summary-guests" class="font-semibold text-white">2 hóspedes</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-cream-100/80" data-i18n="summary_base">Base (1–2 adultos)</span>
+                <span id="summary-base" class="font-medium text-white">137 €</span>
+              </div>
+              <div id="row-extra" class="hidden flex justify-between">
+                <span class="text-cream-100/80" data-i18n="summary_extra">Adultos extra (25 €/noite)</span>
+                <span id="summary-extra" class="font-medium text-white">0 €</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-cream-100/80" data-i18n="summary_breakfast">Pequeno-almoço</span>
+                <span class="font-medium text-gold-400" data-i18n="summary_included">Incluído</span>
+              </div>
+              <div id="row-pets" class="hidden flex justify-between">
+                <span class="text-cream-100/80" data-i18n="summary_pets">Animais</span>
+                <span class="font-medium text-gold-400" data-i18n="summary_free">Grátis</span>
+              </div>
+            </div>
+
+            <div class="flex items-baseline justify-between mb-6">
+              <span data-i18n="summary_total" class="text-sm text-cream-100/80">Total estimado</span>
+              <span id="summary-total" class="font-serif text-3xl font-bold text-gold-400">137 €</span>
+            </div>
+            <p id="date-error" class="hidden text-xs text-red-300 bg-red-900/40 rounded-lg px-3 py-2 mb-4" data-i18n="date_error">A data de check-out deve ser posterior ao check-in.</p>
+          </div>
+
+          <a id="btn-whatsapp-reserve" href="https://wa.me/351960446713" target="_blank" rel="noopener noreferrer"
+             class="w-full py-3.5 px-5 rounded-full bg-gold-500 hover:bg-gold-400 text-olive-900 font-semibold text-sm flex items-center justify-center gap-2 shadow-lg transition">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm5.81 14.01c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.12.11-1.8-.11-.41-.13-.94-.3-1.61-.59-2.83-1.22-4.68-4.08-4.82-4.27-.14-.19-1.15-1.53-1.15-2.92 0-1.39.73-2.07.99-2.35.26-.28.57-.35.76-.35.19 0 .38.01.55.02.17.01.41-.07.64.49.24.57.81 1.98.88 2.12.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.29.29-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.67.79 1.96.93.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+            <span data-i18n="btn_whatsapp_book">Reservar por WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Contactos ===================== -->
+    <section id="contactos" class="py-14 bg-white border-t border-cream-200 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto grid sm:grid-cols-3 gap-6 text-center sm:text-left">
+        <div>
+          <h4 data-i18n="contact_addr_title" class="font-serif text-lg font-bold text-olive-900 mb-1.5">Morada</h4>
+          <p class="text-sm text-earth-700 leading-relaxed">Rua Cascalheira nº371<br>6100-421 Azenheira, Sertã<br>Portugal</p>
+        </div>
+        <div>
+          <h4 data-i18n="contact_direct_title" class="font-serif text-lg font-bold text-olive-900 mb-1.5">Contactos Diretos</h4>
+          <p class="text-sm text-earth-700 leading-relaxed">
+            Tel.: <a href="tel:+351960446713" class="hover:underline font-medium text-olive-900">+351 960 446 713</a><br>
+            Email: <a href="mailto:geral@quintadosavoslourenco.pt" class="hover:underline font-medium text-olive-900">geral@quintadosavoslourenco.pt</a>
+          </p>
+        </div>
+        <div>
+          <h4 data-i18n="contact_links_title" class="font-serif text-lg font-bold text-olive-900 mb-1.5">Plataformas</h4>
+          <div class="flex flex-wrap justify-center sm:justify-start gap-2 mt-2">
+            <a href="https://www.airbnb.pt/rooms/875560493639889462" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-cream-100 text-xs font-semibold text-olive-900 hover:bg-olive-100 transition">Airbnb</a>
+            <a href="https://www.booking.com/hotel/pt/quinta-dos-avos-lourenco.pt-pt.html" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-cream-100 text-xs font-semibold text-olive-900 hover:bg-olive-100 transition">Booking</a>
+            <a href="https://wa.me/351960446713" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-olive-800 text-xs font-semibold text-white hover:bg-olive-700 transition">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== Rodapé ===================== -->
+  <footer class="bg-olive-900 text-cream-100/80 py-8 px-4 text-center text-xs sm:text-sm">
+    <p>© 2023–2026 Quinta dos Avós Lourenço · 135447/AL · Sertã, Portugal</p>
+  </footer>
+
+  <!-- ===================== Botão Flutuante WhatsApp ===================== -->
+  <a href="https://wa.me/351960446713?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20a%20Quinta%20dos%20Av%C3%B3s%20Louren%C3%A7o."
+     target="_blank" rel="noopener noreferrer"
+     aria-label="Falar no WhatsApp" title="Falar no WhatsApp"
+     class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1FB857] text-white shadow-xl flex items-center justify-center transition transform hover:scale-105">
+    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm5.81 14.01c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.12.11-1.8-.11-.41-.13-.94-.3-1.61-.59-2.83-1.22-4.68-4.08-4.82-4.27-.14-.19-1.15-1.53-1.15-2.92 0-1.39.73-2.07.99-2.35.26-.28.57-.35.76-.35.19 0 .38.01.55.02.17.01.41-.07.64.49.24.57.81 1.98.88 2.12.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.29.29-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.67.79 1.96.93.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+  </a>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ===================== Dicionário PT / EN ===================== */
+      const I18N = {
+        pt: {
+          nav_home: 'Início',
+          nav_about: 'Sobre',
+          nav_gallery: 'Galeria',
+          nav_contact: 'Contactos',
+          nav_book: 'Reservas',
+          hero_badge: 'Alojamento Local · 135447/AL',
+          hero_subtitle: 'Refúgio tranquilo na Sertã, rodeado de natureza e tradição desde 1853.',
+          hero_cta_primary: 'Ver disponibilidade / Simular estadia',
+          hero_cta_secondary: 'Conhecer a história',
+          key_rooms_title: '4 Quartos Luminosos',
+          key_rooms_sub: 'Conforto moderno e A/C',
+          key_land_title: '5 Hectares Cercados',
+          key_land_sub: 'Natureza, paz e privacidade',
+          key_pets_title: '100% Pet-Friendly',
+          key_pets_sub: 'Sem taxa extra',
+          key_breakfast_title: 'Pequeno-almoço caseiro',
+          key_breakfast_sub: 'Pão fresco e produtos locais',
+          feat1_title: 'Conforto e Tradição',
+          feat1_text: 'Cozinha equipada, sala de jantar com lareira, quartos luminosos e ambiente rústico cuidadosamente restaurado com comodidades atuais.',
+          feat2_title: 'Natureza em 5 hectares',
+          feat2_text: 'Oliveiras, árvores de fruto, equipamentos agrícolas tradicionais e animais adoráveis que compõem um cenário rural autêntico.',
+          feat3_title: 'Sustentabilidade',
+          feat3_text: 'Compromisso com práticas responsáveis, respeito pela comunidade local e produção de azeite e mel biológicos.',
+          reviews_eyebrow: 'Avaliações Reais',
+          reviews_title: 'O que dizem os nossos hóspedes',
+          reviews_cta: 'Ver disponibilidade',
+          about_eyebrow: 'A Nossa História',
+          about_title: 'Sobre a Quinta dos Avós Lourenço',
+          about_intro: 'Um legado familiar transformado em partilha, onde a autenticidade do campo se encontra com o conforto de hoje.',
+          about1_title: 'Desde 1853',
+          about1_text: 'Erguida pelo trisavô Agostinho entre as colinas verdes da Sertã, a quinta passou de geração em geração mantendo viva a hospitalidade dos Avós Lourenço.',
+          about2_badge: 'Casa Principal',
+          about2_title: 'A Casa Restaurada',
+          about2_text: 'Quatro quartos luminosos, sala com lareira e cozinha totalmente equipada — o charme rústico da pedra e da madeira aliado ao conforto moderno e A/C.',
+          about3_badge: 'Vida no Campo',
+          about3_title: 'Animais & Natureza',
+          about3_text: 'Oliveiras, trilhos até ao rio e os nossos amigos de quatro patas — incluindo o burro Uva e os porcos Elvis e Shakira — num terreno amplo e totalmente cercado.',
+          about4_badge: 'Sabores Locais',
+          about4_title: 'Pequeno-almoço Caseiro',
+          about4_text: 'Manhãs que começam com pão quentinho ao portão e produtos regionais, para saborear com calma dentro de casa ou ao ar livre sobre o relvado.',
+          gallery_eyebrow: 'Explorar',
+          gallery_title: 'Galeria da Quinta',
+          gallery_sub: 'Pré-visualização organizada por zonas, com proporção fixa 4:3 para carregamento sem saltos visuais.',
+          filter_all: 'Todas',
+          filter_house: 'Casa & Quartos',
+          filter_outdoor: 'Exterior & Animais',
+          filter_breakfast: 'Pequeno-almoço',
+          book_eyebrow: 'Reserva Direta',
+          book_title: 'Simular estadia & Reservar',
+          book_sub: 'Escolha as suas datas para ver o valor estimado e enviar o pedido diretamente pelo WhatsApp.',
+          label_checkin: 'Check-in',
+          label_checkout: 'Check-out',
+          label_adults: 'Adultos',
+          label_children: 'Crianças (0–4 anos)',
+          label_pets: 'Trago animais de estimação',
+          label_pets_sub: 'Grátis · Terreno amplo e totalmente cercado',
+          trust_price: 'Melhor preço garantido em reserva direta',
+          trust_whatsapp: 'Resposta rápida via WhatsApp',
+          trust_cancel: 'Cancelamento flexível',
+          summary_title: 'Resumo da Simulação',
+          summary_duration: 'Estadia',
+          summary_guests: 'Hóspedes',
+          summary_base: 'Base (1–2 adultos)',
+          summary_extra: 'Adultos extra (25 €/noite)',
+          summary_breakfast: 'Pequeno-almoço',
+          summary_included: 'Incluído',
+          summary_pets: 'Animais',
+          summary_free: 'Grátis',
+          summary_total: 'Total estimado',
+          date_error: 'A data de check-out deve ser posterior ao check-in.',
+          btn_whatsapp_book: 'Reservar por WhatsApp',
+          contact_addr_title: 'Morada',
+          contact_direct_title: 'Contactos Diretos',
+          contact_links_title: 'Plataformas'
+        },
+        en: {
+          nav_home: 'Home',
+          nav_about: 'About',
+          nav_gallery: 'Gallery',
+          nav_contact: 'Contact',
+          nav_book: 'Book',
+          hero_badge: 'Local Accommodation · 135447/AL',
+          hero_subtitle: 'A peaceful retreat in Sertã, surrounded by nature and tradition since 1853.',
+          hero_cta_primary: 'Check availability / Simulate stay',
+          hero_cta_secondary: 'Discover our story',
+          key_rooms_title: '4 Bright Bedrooms',
+          key_rooms_sub: 'Modern comfort & A/C',
+          key_land_title: '5 Fenced Hectares',
+          key_land_sub: 'Nature, peace & privacy',
+          key_pets_title: '100% Pet-Friendly',
+          key_pets_sub: 'No extra fee',
+          key_breakfast_title: 'Homemade breakfast',
+          key_breakfast_sub: 'Fresh bread & local produce',
+          feat1_title: 'Comfort & Tradition',
+          feat1_text: 'Equipped kitchen, dining room with fireplace, bright bedrooms and a carefully restored rustic atmosphere with modern amenities.',
+          feat2_title: 'Nature in 5 hectares',
+          feat2_text: 'Olive groves, fruit trees, traditional farm tools and lovely animals creating an authentic countryside setting.',
+          feat3_title: 'Sustainability',
+          feat3_text: 'Committed to responsible practices, respect for the local community and organic olive oil & honey production.',
+          reviews_eyebrow: 'Verified Reviews',
+          reviews_title: 'What our guests say',
+          reviews_cta: 'Check availability',
+          about_eyebrow: 'Our Story',
+          about_title: 'About Quinta dos Avós Lourenço',
+          about_intro: 'A family legacy turned into shared hospitality, where countryside authenticity meets modern comfort.',
+          about1_title: 'Since 1853',
+          about1_text: 'Built by great-great-grandfather Agostinho in the green hills of Sertã, the farm has passed from generation to generation.',
+          about2_badge: 'Main House',
+          about2_title: 'The Restored House',
+          about2_text: 'Four bright bedrooms, fireplace lounge and fully equipped kitchen — rustic stone and wood charm with modern A/C comfort.',
+          about3_badge: 'Country Life',
+          about3_title: 'Animals & Nature',
+          about3_text: 'Olive trees, river trails and our four-legged friends — including Uva the donkey and pigs Elvis & Shakira — in a fenced estate.',
+          about4_badge: 'Local Flavors',
+          about4_title: 'Homemade Breakfast',
+          about4_text: 'Mornings start with warm fresh bread at the gate and local products, enjoyed indoors or on the sunny lawn.',
+          gallery_eyebrow: 'Explore',
+          gallery_title: 'Farm Gallery',
+          gallery_sub: 'Organized by area with a fixed 4:3 aspect ratio for smooth, jump-free loading.',
+          filter_all: 'All',
+          filter_house: 'House & Rooms',
+          filter_outdoor: 'Outdoors & Animals',
+          filter_breakfast: 'Breakfast',
+          book_eyebrow: 'Direct Booking',
+          book_title: 'Simulate stay & Book',
+          book_sub: 'Select your dates to see an instant estimate and send your request directly via WhatsApp.',
+          label_checkin: 'Check-in',
+          label_checkout: 'Check-out',
+          label_adults: 'Adults',
+          label_children: 'Children (0–4 yrs)',
+          label_pets: 'Bringing pets',
+          label_pets_sub: 'Free · Large fully fenced grounds',
+          trust_price: 'Best price guaranteed on direct booking',
+          trust_whatsapp: 'Fast response via WhatsApp',
+          trust_cancel: 'Flexible cancellation',
+          summary_title: 'Simulation Summary',
+          summary_duration: 'Stay',
+          summary_guests: 'Guests',
+          summary_base: 'Base (1–2 adults)',
+          summary_extra: 'Extra adults (€25/night)',
+          summary_breakfast: 'Breakfast',
+          summary_included: 'Included',
+          summary_pets: 'Pets',
+          summary_free: 'Free',
+          summary_total: 'Estimated total',
+          date_error: 'Check-out date must be after check-in.',
+          btn_whatsapp_book: 'Book via WhatsApp',
+          contact_addr_title: 'Address',
+          contact_direct_title: 'Direct Contacts',
+          contact_links_title: 'Platforms'
+        }
+      };
+
+      let currentLang = 'pt';
+
+      /* ===================== 13 Testemunhos Reais (2025 e 2026) ===================== */
+      const TESTEMUNHOS = [
+        { texto: `Casa muito agradável e acolhedora, onde adorámos ficar. Pão fresco logo pela manhã e um espaço exterior excelente para os animais.`, autor: `— Sónia Lopes, Google (dezembro 2026)` },
+        { texto: `Tivemos uma estadia incrível e sentimo-nos imediatamente em casa. Comunicação muito atenciosa e fácil e muito acolhedora para animais de estimação.`, autor: `— Maria, Airbnb (setembro 2026)` },
+        { texto: `Estadia agradável numa quinta, muito limpa. Os porcos e o burro adoráveis vêm dar um olá à vedação!`, autor: `— Matthew, Airbnb (setembro 2026)` },
+        { texto: `Uma estadia encantadora numa fazenda com porcos e um burro no campo ao lado da casa! Casa muito limpa. Tudo muito confortável.`, autor: `— Victoria Vale, Google (setembro 2026)` },
+        { texto: `Tudo superou as expectativas: casa impecável, anfitriões atenciosos e animais muito bem cuidados. Ambiente tranquilo; teríamos todo o prazer em voltar!`, autor: `— Anna, Booking (julho 2026)` },
+        { texto: `Fátima recebeu-nos calorosamente. Casa perfeita para cães, com terreno cercado, ótimo aquecimento e um pôr do sol incrível. Voltaremos com prazer!`, autor: `— Helmut, Booking (março 2026)` },
+        { texto: `Estadia perfeita: lugar lindo, casa impecável e anfitriões extremamente simpáticos. Levámos 5 patudos; adoraram o exterior e o A/C. Queremos voltar!`, autor: `— Laura, Airbnb (julho 2025)` },
+        { texto: `Local perfeito para fugir à correria: comodidades excelentes e jardim fantástico. Animais felizes e pão quentinho no portão. Sentimo-nos em casa.`, autor: `— Tisha, Airbnb (maio 2025)` },
+        { texto: `Casa incrivelmente equipada: beleza do antigo com comodidades do presente. Vista incrível. Excelente estadia.`, autor: `— Joana, Airbnb (abril 2025)` },
+        { texto: `Estadia maravilhosa: casa muito limpa, rústica e acolhedora com comodidades modernas. Anfitrião sempre disponível.`, autor: `— Beatriz, Airbnb (abril 2025)` },
+        { texto: `Refúgio na serra para descansar. Pequeno-almoço divinal e anfitriões 24/7. Casa ampla e exterior impecável.`, autor: `— Patrícia, Airbnb (fevereiro 2025)` },
+        { texto: `Propriedade incrível: muito limpa e confortável. Cão e gato felizes. Amei o burro Uva e os porcos Elvis e Shakira.`, autor: `— Juliane, Airbnb (setembro 2025)` },
+        { texto: `Anfitriões afáveis e sempre disponíveis. Casa bem equipada; exterior fantástico e cercado. Pequeno-almoço diário delicioso.`, autor: `— Diogo, Airbnb (março 2025)` }
+      ];
+
+      /* ===================== Itens da Galeria ===================== */
+      const GALLERY_ITEMS = [
+        { cat: 'casa', labelPt: 'Fachada da Casa (1853)', labelEn: 'Farmhouse Facade (1853)', bg: 'from-olive-800 to-earth-700', tag: 'Casa' },
+        { cat: 'casa', labelPt: 'Quarto Principal Luminoso', labelEn: 'Bright Main Bedroom', bg: 'from-earth-600 to-olive-700', tag: 'Quartos' },
+        { cat: 'exterior', labelPt: 'Pôr do Sol na Serra', labelEn: 'Mountain Sunset', bg: 'from-amber-800 to-olive-900', tag: 'Exterior' },
+        { cat: 'exterior', labelPt: 'Burro Uva, Elvis & Shakira', labelEn: 'Uva the Donkey & Pigs', bg: 'from-olive-700 to-earth-600', tag: 'Animais' },
+        { cat: 'pequeno', labelPt: 'Pão Quentinho ao Portão', labelEn: 'Warm Bread at the Gate', bg: 'from-gold-500/90 to-earth-700', tag: 'Pequeno-almoço' },
+        { cat: 'pequeno', labelPt: 'Produtos Locais & Mel Bio', labelEn: 'Local Produce & Honey', bg: 'from-amber-700 to-olive-800', tag: 'Sabores' }
+      ];
+
+      /* ===================== Carrossel de Testemunhos ===================== */
+      let reviewIdx = 0;
+      const reviewStage = document.getElementById('review-stage');
+      const reviewText = document.getElementById('review-text');
+      const reviewAuthor = document.getElementById('review-author');
+      const reviewCounter = document.getElementById('review-counter');
+
+      function renderReview(index) {
+        reviewIdx = (index + TESTEMUNHOS.length) % TESTEMUNHOS.length;
+        const item = TESTEMUNHOS[reviewIdx];
+
+        reviewStage.classList.remove('slide-fade');
+        void reviewStage.offsetWidth; // Reinicia animação
+        reviewText.textContent = `“${item.texto}”`;
+        reviewAuthor.textContent = item.autor;
+        reviewCounter.textContent = `${reviewIdx + 1} / ${TESTEMUNHOS.length}`;
+        reviewStage.classList.add('slide-fade');
+      }
+
+      document.getElementById('review-prev').addEventListener('click', () => renderReview(reviewIdx - 1));
+      document.getElementById('review-next').addEventListener('click', () => renderReview(reviewIdx + 1));
+      document.getElementById('review-prev-mobile').addEventListener('click', () => renderReview(reviewIdx - 1));
+      document.getElementById('review-next-mobile').addEventListener('click', () => renderReview(reviewIdx + 1));
+      renderReview(0);
+
+      /* ===================== Galeria Filtrável ===================== */
+      const galleryGrid = document.getElementById('gallery-grid');
+      const filterBtns = document.querySelectorAll('.gallery-filter');
+      let currentFilter = 'all';
+
+      function renderGallery() {
+        const items = currentFilter === 'all'
+          ? GALLERY_ITEMS
+          : GALLERY_ITEMS.filter((i) => i.cat === currentFilter);
+
+        galleryGrid.innerHTML = items.map((item) => `
+          <figure class="group bg-white rounded-2xl overflow-hidden border border-cream-200 shadow-sm hover:shadow-md transition">
+            <div class="gallery-card-media bg-gradient-to-br ${item.bg} relative flex items-center justify-center p-6 text-cream-50">
+              <div class="text-center">
+                <svg class="w-10 h-10 mx-auto mb-2 opacity-80" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5V7a2 2 0 012-2h14a2 2 0 012 2v9.5a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 10a1.5 1.5 0 110-3 1.5 1.5 0 010 3zM21 15l-4.5-4.5L9 18"/>
+                </svg>
+                <span class="text-xs uppercase tracking-widest opacity-90">${item.tag}</span>
+              </div>
+            </div>
+            <figcaption class="px-4 py-3 text-sm font-medium text-olive-900">
+              ${currentLang === 'pt' ? item.labelPt : item.labelEn}
+            </figcaption>
+          </figure>
+        `).join('');
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.dataset.filter;
+          filterBtns.forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'gallery-filter active px-4 py-2 rounded-full text-sm font-semibold bg-olive-800 text-white shadow-sm transition'
+              : 'gallery-filter px-4 py-2 rounded-full text-sm font-medium bg-white text-olive-900 border border-cream-200 hover:border-olive-600 transition';
+          });
+          renderGallery();
+        });
+      });
+      renderGallery();
+
+      /* ===================== Simulador de Reservas ===================== */
+      const elCheckin = document.getElementById('checkin');
+      const elCheckout = document.getElementById('checkout');
+      const elAdults = document.getElementById('adults');
+      const elChildren = document.getElementById('children');
+      const elPets = document.getElementById('pets');
+      const elDateError = document.getElementById('date-error');
+      const btnWhatsapp = document.getElementById('btn-whatsapp-reserve');
+
+      const BASE_RATE = 137; // Preço base 1-2 adultos / noite
+      const EXTRA_ADULT_RATE = 25;
+
+      function updateBooking() {
+        const dIn = new Date(elCheckin.value + 'T00:00:00');
+        const dOut = new Date(elCheckout.value + 'T00:00:00');
+        const diffDays = Math.round((dOut - dIn) / (1000 * 60 * 60 * 24));
+        const adults = parseInt(elAdults.value, 10) || 2;
+        const children = parseInt(elChildren.value, 10) || 0;
+        const hasPets = elPets.checked;
+
+        if (!diffDays || diffDays < 1) {
+          elDateError.classList.remove('hidden');
+          document.getElementById('summary-nights').textContent = currentLang === 'pt' ? '0 noites' : '0 nights';
+          document.getElementById('summary-total').textContent = '—';
+          return;
+        }
+        elDateError.classList.add('hidden');
+
+        // Pluralização correta PT / EN
+        const nightLabel = currentLang === 'pt'
+          ? `${diffDays} ${diffDays === 1 ? 'noite' : 'noites'}`
+          : `${diffDays} ${diffDays === 1 ? 'night' : 'nights'}`;
+
+        const totalGuests = adults + children;
+        const guestLabel = currentLang === 'pt'
+          ? `${totalGuests} ${totalGuests === 1 ? 'hóspede' : 'hóspedes'}`
+          : `${totalGuests} ${totalGuests === 1 ? 'guest' : 'guests'}`;
+
+        const extraAdults = Math.max(0, adults - 2);
+        const baseTotal = BASE_RATE * diffDays;
+        const extraTotal = extraAdults * EXTRA_ADULT_RATE * diffDays;
+        const grandTotal = baseTotal + extraTotal;
+
+        document.getElementById('summary-nights').textContent = nightLabel;
+        document.getElementById('summary-guests').textContent = guestLabel;
+        document.getElementById('summary-base').textContent = `${baseTotal} €`;
+        document.getElementById('summary-extra').textContent = `${extraTotal} €`;
+        document.getElementById('row-extra').classList.toggle('hidden', extraAdults === 0);
+        document.getElementById('row-pets').classList.toggle('hidden', !hasPets);
+        document.getElementById('summary-total').textContent = `${grandTotal} €`;
+
+        // Mensagem pronta para WhatsApp
+        const petTextPt = hasPets ? ' Sim, levamos animais de estimação.' : '';
+        const petTextEn = hasPets ? ' Yes, we are bringing pets.' : '';
+        const msg = currentLang === 'pt'
+          ? `Olá! Gostaria de reservar na Quinta dos Avós Lourenço:\n• Check-in: ${elCheckin.value}\n• Check-out: ${elCheckout.value} (${nightLabel})\n• Hóspedes: ${adults} adulto(s), ${children} criança(s).${petTextPt}\n• Total estimado: ${grandTotal} €`
+          : `Hello! I would like to book at Quinta dos Avós Lourenço:\n• Check-in: ${elCheckin.value}\n• Check-out: ${elCheckout.value} (${nightLabel})\n• Guests: ${adults} adult(s), ${children} child(ren).${petTextEn}\n• Estimated total: €${grandTotal}`;
+
+        btnWhatsapp.href = `https://wa.me/351960446713?text=${encodeURIComponent(msg)}`;
+      }
+
+      [elCheckin, elCheckout, elAdults, elChildren, elPets].forEach((el) => {
+        el.addEventListener('change', updateBooking);
+      });
+      updateBooking();
+
+      /* ===================== Alternador de Idioma PT/EN ===================== */
+      const btnPt = document.getElementById('btn-lang-pt');
+      const btnEn = document.getElementById('btn-lang-en');
+
+      function setLang(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang === 'pt' ? 'pt-PT' : 'en';
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.dataset.i18n;
+          if (I18N[lang][key]) el.textContent = I18N[lang][key];
+        });
+
+        btnPt.className = lang === 'pt'
+          ? 'px-2.5 py-1 rounded-full bg-olive-800 text-white transition'
+          : 'px-2.5 py-1 rounded-full text-olive-900 hover:text-olive-700 transition';
+        btnEn.className = lang === 'en'
+          ? 'px-2.5 py-1 rounded-full bg-olive-800 text-white transition'
+          : 'px-2.5 py-1 rounded-full text-olive-900 hover:text-olive-700 transition';
+
+        renderGallery();
+        updateBooking();
+      }
+
+      btnPt.addEventListener('click', () => setLang('pt'));
+      btnEn.addEventListener('click', () => setLang('en'));
+
+      /* ===================== Menu Mobile ===================== */
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      document.querySelectorAll('.mobile-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
