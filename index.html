@@ -19,27 +19,27 @@
         extend: {
           colors: {
             olive: {
-              900: '#232B1E',
-              800: '#2F3A28',
-              700: '#3D4B34',
-              600: '#506144',
-              100: '#EBF0E6',
-              50: '#F5F7F2',
+              900: '#222222',
+              800: '#9E1B1B',
+              700: '#7E1515',
+              600: '#9E1B1B',
+              100: '#F7F7F7',
+              50:  '#FAFAFA',
             },
             cream: {
-              50: '#FAF8F4',
-              100: '#F3EFE6',
-              200: '#E6DFD1',
+              50:  '#FFFFFF',
+              100: '#F7F7F7',
+              200: '#EAEAEA',
             },
             earth: {
-              700: '#6B4F3A',
-              600: '#826147',
-              100: '#EFE8E1',
+              700: '#555555',
+              600: '#555555',
+              100: '#F7F7F7',
             },
             gold: {
-              500: '#C59B43',
-              400: '#D4AF5A',
-              100: '#F8F1DF',
+              500: '#FFD700',
+              400: '#FFD700',
+              100: '#FFF9DB',
             }
           },
           fontFamily: {
@@ -57,8 +57,8 @@
       scroll-behavior: smooth;
     }
     body {
-      background-color: #FAF8F4;
-      color: #232B1E;
+      background-color: #FFFFFF;
+      color: #222222;
       font-family: 'Inter', sans-serif;
     }
 
@@ -71,13 +71,11 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Aspeto de fundo elegante para o Hero com textura rural subtil */
+    /* Fundo do Hero alinhado com a identidade do site */
     .hero-bg {
       background:
-        linear-gradient(180deg, rgba(35, 43, 30, 0.78) 0%, rgba(35, 43, 30, 0.60) 55%, rgba(35, 43, 30, 0.85) 100%),
-        radial-gradient(circle at 20% 30%, rgba(197, 155, 67, 0.25) 0%, transparent 45%),
-        radial-gradient(circle at 80% 70%, rgba(107, 79, 58, 0.35) 0%, transparent 50%),
-        linear-gradient(135deg, #2F3A28 0%, #3D4B34 45%, #5A4636 100%);
+        linear-gradient(180deg, rgba(34, 34, 34, 0.72) 0%, rgba(34, 34, 34, 0.55) 55%, rgba(34, 34, 34, 0.82) 100%),
+        linear-gradient(135deg, #9E1B1B 0%, #5A1414 55%, #222222 100%);
     }
 
     /* Garantia de proporção fixa na galeria para evitar saltos de layout (CLS) */
