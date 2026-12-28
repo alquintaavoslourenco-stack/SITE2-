@@ -52,6 +52,7 @@
   </script>
 
   <style>
+    /* Regras de base e suavização de scroll */
     html {
       scroll-behavior: smooth;
     }
@@ -60,6 +61,8 @@
       color: #222222;
       font-family: 'Inter', sans-serif;
     }
+
+    /* Transição suave para o carrossel de testemunhos */
     .slide-fade {
       animation: fadeIn 0.35s ease-out;
     }
@@ -67,11 +70,15 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
+    /* Fundo do Hero alinhado com a identidade do site */
     .hero-bg {
       background:
         linear-gradient(180deg, rgba(34, 34, 34, 0.72) 0%, rgba(34, 34, 34, 0.55) 55%, rgba(34, 34, 34, 0.82) 100%),
         linear-gradient(135deg, #9E1B1B 0%, #5A1414 55%, #222222 100%);
     }
+
+    /* Garantia de proporção fixa na galeria para evitar saltos de layout (CLS) */
     .gallery-card-media {
       aspect-ratio: 4 / 3;
     }
@@ -83,6 +90,7 @@
   <header class="sticky top-0 z-50 bg-cream-50/95 backdrop-blur-md border-b border-cream-200 transition-shadow">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
+        <!-- Logótipo em texto + ícone discreto -->
         <a href="#inicio" class="flex items-center gap-3 group">
           <div class="w-10 h-10 rounded-full bg-olive-800 text-gold-400 flex items-center justify-center shadow-sm group-hover:bg-olive-700 transition">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -97,6 +105,7 @@
           </div>
         </a>
 
+        <!-- Navegação Desktop -->
         <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Navegação principal">
           <a href="#inicio" data-i18n="nav_home" class="px-3 py-2 rounded-lg text-sm font-medium text-olive-900 hover:bg-olive-100/70 transition">Início</a>
           <a href="#sobre" data-i18n="nav_about" class="px-3 py-2 rounded-lg text-sm font-medium text-olive-900 hover:bg-olive-100/70 transition">Sobre</a>
@@ -105,6 +114,7 @@
           <a href="#reservas" data-i18n="nav_book" class="ml-2 px-4 py-2 rounded-full text-sm font-semibold bg-olive-800 text-cream-50 hover:bg-olive-700 shadow-sm transition">Reservas</a>
         </nav>
 
+        <!-- Alternador PT/EN + Botão Menu Mobile -->
         <div class="flex items-center gap-2 sm:gap-3">
           <div class="inline-flex items-center rounded-full bg-cream-200/80 p-1 text-xs font-semibold" role="group" aria-label="Idioma">
             <button id="btn-lang-pt" type="button" class="px-2.5 py-1 rounded-full bg-olive-800 text-white transition">PT</button>
@@ -118,6 +128,7 @@
         </div>
       </div>
 
+      <!-- Menu Mobile -->
       <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-cream-200">
         <div class="flex flex-col gap-1">
           <a href="#inicio" data-i18n="nav_home" class="mobile-link px-3 py-2.5 rounded-lg text-base font-medium text-olive-900 hover:bg-olive-100">Início</a>
@@ -234,7 +245,7 @@
       </div>
     </section>
 
-    <!-- ===================== Testemunhos ===================== -->
+    <!-- ===================== Testemunhos Melhorados ===================== -->
     <section id="testemunhos" class="py-16 sm:py-20 bg-cream-100 border-y border-cream-200 px-4 sm:px-6 lg:px-8">
       <div class="max-w-4xl mx-auto text-center">
         <p data-i18n="reviews_eyebrow" class="text-xs uppercase tracking-[0.2em] text-earth-600 font-semibold mb-2">Avaliações Reais</p>
@@ -383,6 +394,7 @@
                 <option value="5">5</option>
                 <option value="6">6</option>
                 <option value="7">7</option>
+                <option value="8">8</option>
               </select>
             </div>
             <div>
@@ -391,14 +403,12 @@
                 <option value="0" selected>0</option>
                 <option value="1">1</option>
                 <option value="2">2</option>
-                <option value="1">3</option>
-                <option value="1">4</option>
-                <option value="3">5</option>
-                <option value="1">6</option>
+                <option value="3">3</option>
               </select>
             </div>
           </div>
 
+          <!-- Opção de Animais de Estimação -->
           <label class="flex items-center gap-3 p-4 rounded-xl bg-olive-50 border border-olive-100 cursor-pointer hover:bg-olive-100/70 transition">
             <input id="pets" type="checkbox" class="w-5 h-5 rounded accent-olive-800">
             <div>
@@ -407,6 +417,7 @@
             </div>
           </label>
 
+          <!-- Opção de Berço -->
           <label class="flex items-center gap-3 p-4 rounded-xl bg-olive-50 border border-olive-100 cursor-pointer hover:bg-olive-100/70 transition">
             <input id="crib" type="checkbox" class="w-5 h-5 rounded accent-olive-800">
             <div>
@@ -422,6 +433,7 @@
           </div>
         </form>
 
+        <!-- Resumo e CTA WhatsApp -->
         <div class="bg-olive-900 text-cream-50 p-6 sm:p-8 lg:col-span-2 flex flex-col justify-between">
           <div>
             <h3 data-i18n="summary_title" class="font-serif text-xl font-bold text-white mb-5">Resumo da Simulação</h3>
@@ -440,7 +452,7 @@
                 <span id="summary-base" class="font-medium text-white">137 €</span>
               </div>
               <div id="row-extra" class="hidden flex justify-between">
-                <span class="text-cream-100/80" data-i18n="summary_extra">Adultos extra (30 €/noite)</span>
+                <span class="text-cream-100/80" data-i18n="summary_extra">Adultos extra (25 €/noite)</span>
                 <span id="summary-extra" class="font-medium text-white">0 €</span>
               </div>
               <div class="flex justify-between">
@@ -473,26 +485,27 @@
     </section>
 
     <!-- ===================== Contactos ===================== -->
-    <section id="contactos" class="py-16 sm:py-20 bg-cream-100 border-t border-cream-200 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-8 items-start">
-        <div class="bg-white rounded-2xl p-7 border border-cream-200 shadow-sm space-y-4">
-          <h2 data-i18n="contact_title" class="font-serif text-3xl font-bold text-olive-900">Contactos</h2>
+    <section id="contactos" class="py-14 bg-white border-t border-cream-200 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto grid sm:grid-cols-3 gap-6 text-center sm:text-left">
+        <div>
+          <h4 data-i18n="contact_addr_title" class="font-serif text-lg font-bold text-olive-900 mb-1.5">Morada</h4>
+          <p class="text-sm text-earth-700 leading-relaxed">Rua Cascalheira nº371<br>6100-421 Azinheira, Sertã<br>Portugal</p>
+        </div>
+        <div>
+          <h4 data-i18n="contact_direct_title" class="font-serif text-lg font-bold text-olive-900 mb-1.5">Contactos Diretos</h4>
           <p class="text-sm text-earth-700 leading-relaxed">
-            Rua Cascalheira, n.º 371 · Sertã<br>
-            Tel.: <a href="tel:+351960446713" class="hover:underline font-medium text-olive-900">+351 960 446 713</a> <span class="text-xs text-earth-600">(Chamada para rede móvel nacional)</span><br>
+            Tel.: <a href="tel:+351960446713" class="hover:underline font-medium text-olive-900">+351 960 446 713</a><br>
+            <span class="text-xs text-earth-600">(Chamada para rede móvel nacional)</span><br>
             Email: <a href="mailto:geral@quintadosavoslourenco.pt" class="hover:underline font-medium text-olive-900">geral@quintadosavoslourenco.pt</a>
           </p>
-          <a href="https://maps.google.com/?q=Quinta+dos+Avos+Lourenco+Serta" target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-olive-800 hover:bg-olive-700 text-white text-sm font-semibold transition">
-            Obter direções
-          </a>
         </div>
-
-        <div class="bg-white rounded-2xl p-7 border border-cream-200 shadow-sm space-y-3">
-          <h3 class="font-serif text-xl font-bold text-olive-900">Reserva & Informação</h3>
-          <p class="text-sm text-earth-700 leading-relaxed">
-            Alojamento Local registado (135447/AL). Respondemos habitualmente no próprio dia pelo WhatsApp.
-          </p>
+        <div>
+          <h4 data-i18n="contact_links_title" class="font-serif text-lg font-bold text-olive-900 mb-1.5">Plataformas</h4>
+          <div class="flex flex-wrap justify-center sm:justify-start gap-2 mt-2">
+            <a href="https://www.airbnb.pt/rooms/875560493639889462" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-cream-100 text-xs font-semibold text-olive-900 hover:bg-olive-100 transition">Airbnb</a>
+            <a href="https://www.booking.com/hotel/pt/quinta-dos-avos-lourenco.pt-pt.html" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-cream-100 text-xs font-semibold text-olive-900 hover:bg-olive-100 transition">Booking</a>
+            <a href="https://wa.me/351960446713" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-olive-800 text-xs font-semibold text-white hover:bg-olive-700 transition">WhatsApp</a>
+          </div>
         </div>
       </div>
     </section>
@@ -500,13 +513,16 @@
 
   <!-- ===================== Rodapé ===================== -->
   <footer class="bg-olive-900 text-cream-100/80 py-8 px-4 text-center text-xs sm:text-sm">
-    <p>
-      © 2023–2026 Quinta dos Avós Lourenço · 135447/AL ·
-      <a href="/politica-privacidade/" class="underline hover:text-white">Política de Privacidade</a> ·
-      <a href="/termos-e-condicoes/" class="underline hover:text-white">Termos e Condições</a> ·
-      <a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">Livro de Reclamações</a>
-    </p>
+    <p>© 2023–2026 Quinta dos Avós Lourenço · 135447/AL · Sertã, Portugal</p>
   </footer>
+
+  <!-- ===================== Botão Flutuante WhatsApp ===================== -->
+  <a href="https://wa.me/351960446713?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20a%20Quinta%20dos%20Av%C3%B3s%20Louren%C3%A7o."
+     target="_blank" rel="noopener noreferrer"
+     aria-label="Falar no WhatsApp" title="Falar no WhatsApp"
+     class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1FB857] text-white shadow-xl flex items-center justify-center transition transform hover:scale-105">
+    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm5.81 14.01c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.12.11-1.8-.11-.41-.13-.94-.3-1.61-.59-2.83-1.22-4.68-4.08-4.82-4.27-.14-.19-1.15-1.53-1.15-2.92 0-1.39.73-2.07.99-2.35.26-.28.57-.35.76-.35.19 0 .38.01.55.02.17.01.41-.07.64.49.24.57.81 1.98.88 2.12.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.29.29-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.67.79 1.96.93.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+  </a>
 
   <script>
     (() => {
@@ -553,6 +569,8 @@
           reviews_eyebrow: 'Avaliações Reais', reviews_title: 'O que dizem os nossos hóspedes', reviews_cta: 'Ver disponibilidade',
           about_eyebrow: 'A Nossa História', about_title: 'Sobre a Quinta dos Avós Lourenço',
           about_intro: 'Um legado familiar transformado em partilha, onde a autenticidade do campo se encontra com o conforto de hoje.',
+          about1_title: 'Desde 1853',
+          about1_text: 'Erguida pelo trisavô Agostinho entre as colinas verdes da Sertã, a quinta passou de geração em geração mantendo viva a hospitalidade dos Avós Lourenço.',
           about2_badge: 'Casa Principal', about2_title: 'A Casa Restaurada',
           about2_text: 'Quatro quartos luminosos, sala com lareira e cozinha totalmente equipada — o charme rústico da pedra e da madeira aliado ao conforto moderno e A/C.',
           about3_badge: 'Vida no Campo', about3_title: 'Animais & Natureza',
@@ -572,7 +590,8 @@
           summary_base: 'Base (1–2 adultos)', summary_extra: 'Adultos extra (25 €/noite)', summary_breakfast: 'Pequeno-almoço',
           summary_included: 'Incluído', summary_pets: 'Animais', summary_crib: 'Berço', summary_free: 'Grátis',
           summary_total: 'Total estimado', date_error: 'A data de check-out deve ser posterior ao check-in.',
-          btn_whatsapp: 'Pedir reserva no WhatsApp', contact_title: 'Contactos'
+          btn_whatsapp: 'Pedir reserva no WhatsApp',
+          contact_addr_title: 'Morada', contact_direct_title: 'Contactos Diretos', contact_links_title: 'Plataformas'
         },
         en: {
           nav_home: 'Home', nav_about: 'About', nav_gallery: 'Gallery', nav_contact: 'Contact', nav_book: 'Book',
@@ -589,6 +608,8 @@
           reviews_eyebrow: 'Verified Reviews', reviews_title: 'What our guests say', reviews_cta: 'Check availability',
           about_eyebrow: 'Our Story', about_title: 'About Quinta dos Avós Lourenço',
           about_intro: 'A family legacy shared with guests, where countryside authenticity meets today’s comfort.',
+          about1_title: 'Since 1853',
+          about1_text: 'Built by great-great-grandfather Agostinho among the green hills of Sertã, the estate has passed down generations keeping the Lourenço hospitality alive.',
           about2_badge: 'Main House', about2_title: 'The Restored House',
           about2_text: 'Four bright bedrooms, living room with fireplace and fully equipped kitchen — stone and wood charm with modern comfort and A/C.',
           about3_badge: 'Country Life', about3_title: 'Animals & Nature',
@@ -608,7 +629,8 @@
           summary_base: 'Base (1–2 adults)', summary_extra: 'Extra adults (€25/night)', summary_breakfast: 'Breakfast',
           summary_included: 'Included', summary_pets: 'Pets', summary_crib: 'Crib', summary_free: 'Free',
           summary_total: 'Estimated total', date_error: 'Check-out date must be after check-in date.',
-          btn_whatsapp: 'Request booking on WhatsApp', contact_title: 'Contact'
+          btn_whatsapp: 'Request booking on WhatsApp',
+          contact_addr_title: 'Address', contact_direct_title: 'Direct Contact', contact_links_title: 'Platforms'
         }
       };
 
@@ -715,7 +737,7 @@
 
       // Simulador de reservas + PT/EN + WhatsApp
       const BASE_RATE = 137;
-      const EXTRA_ADULT_RATE = 30;
+      const EXTRA_ADULT_RATE = 25;
       const WA_NUMBER = '351960446713';
 
       const checkinEl = document.getElementById('checkin');
