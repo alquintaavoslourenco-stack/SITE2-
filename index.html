@@ -52,7 +52,6 @@
   </script>
 
   <style>
-    /* Regras de base e suavização de scroll */
     html {
       scroll-behavior: smooth;
     }
@@ -62,7 +61,6 @@
       font-family: 'Inter', sans-serif;
     }
 
-    /* Transição suave para o carrossel de testemunhos */
     .slide-fade {
       animation: fadeIn 0.35s ease-out;
     }
@@ -71,14 +69,18 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Fundo do Hero alinhado com a identidade do site */
+    /* Foto de fundo no Hero (com fallback vermelho caso não haja imagem) */
     .hero-bg {
-      background:
+      --hero-image: none;
+      background-image:
         linear-gradient(180deg, rgba(34, 34, 34, 0.72) 0%, rgba(34, 34, 34, 0.55) 55%, rgba(34, 34, 34, 0.82) 100%),
+        var(--hero-image),
         linear-gradient(135deg, #9E1B1B 0%, #5A1414 55%, #222222 100%);
+      background-size: cover, cover, cover;
+      background-position: center, center, center;
+      background-repeat: no-repeat;
     }
 
-    /* Garantia de proporção fixa na galeria para evitar saltos de layout (CLS) */
     .gallery-card-media {
       aspect-ratio: 4 / 3;
     }
@@ -90,7 +92,6 @@
   <header class="sticky top-0 z-50 bg-cream-50/95 backdrop-blur-md border-b border-cream-200 transition-shadow">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
-        <!-- Logótipo em texto + ícone discreto -->
         <a href="#inicio" class="flex items-center gap-3 group">
           <div class="w-10 h-10 rounded-full bg-olive-800 text-gold-400 flex items-center justify-center shadow-sm group-hover:bg-olive-700 transition">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -105,7 +106,6 @@
           </div>
         </a>
 
-        <!-- Navegação Desktop -->
         <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Navegação principal">
           <a href="#inicio" data-i18n="nav_home" class="px-3 py-2 rounded-lg text-sm font-medium text-olive-900 hover:bg-olive-100/70 transition">Início</a>
           <a href="#sobre" data-i18n="nav_about" class="px-3 py-2 rounded-lg text-sm font-medium text-olive-900 hover:bg-olive-100/70 transition">Sobre</a>
@@ -114,7 +114,6 @@
           <a href="#reservas" data-i18n="nav_book" class="ml-2 px-4 py-2 rounded-full text-sm font-semibold bg-olive-800 text-cream-50 hover:bg-olive-700 shadow-sm transition">Reservas</a>
         </nav>
 
-        <!-- Alternador PT/EN + Botão Menu Mobile -->
         <div class="flex items-center gap-2 sm:gap-3">
           <div class="inline-flex items-center rounded-full bg-cream-200/80 p-1 text-xs font-semibold" role="group" aria-label="Idioma">
             <button id="btn-lang-pt" type="button" class="px-2.5 py-1 rounded-full bg-olive-800 text-white transition">PT</button>
@@ -128,7 +127,6 @@
         </div>
       </div>
 
-      <!-- Menu Mobile -->
       <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-cream-200">
         <div class="flex flex-col gap-1">
           <a href="#inicio" data-i18n="nav_home" class="mobile-link px-3 py-2.5 rounded-lg text-base font-medium text-olive-900 hover:bg-olive-100">Início</a>
@@ -143,7 +141,8 @@
 
   <main>
     <!-- ===================== Hero Section ===================== -->
-    <section id="inicio" class="hero-bg relative text-cream-50 py-20 sm:py-28 lg:py-32 px-4 overflow-hidden">
+    <!-- ADICIONA A FOTO AQUI: substitui '/images/hero-quinta.webp' pelo caminho da tua foto -->
+    <section id="inicio" style="--hero-image: url('/images/hero-quinta.webp');" class="hero-bg relative text-cream-50 py-20 sm:py-28 lg:py-32 px-4 overflow-hidden">
       <div class="max-w-4xl mx-auto text-center relative z-10">
         <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream-50/15 backdrop-blur-sm border border-gold-400/40 text-gold-100 text-xs sm:text-sm font-medium tracking-wide mb-6">
           <span class="w-2 h-2 rounded-full bg-gold-400"></span>
@@ -245,7 +244,7 @@
       </div>
     </section>
 
-    <!-- ===================== Testemunhos Melhorados ===================== -->
+    <!-- ===================== Testemunhos ===================== -->
     <section id="testemunhos" class="py-16 sm:py-20 bg-cream-100 border-y border-cream-200 px-4 sm:px-6 lg:px-8">
       <div class="max-w-4xl mx-auto text-center">
         <p data-i18n="reviews_eyebrow" class="text-xs uppercase tracking-[0.2em] text-earth-600 font-semibold mb-2">Avaliações Reais</p>
@@ -255,12 +254,12 @@
           <a href="https://www.airbnb.pt/rooms/875560493639889462" target="_blank" rel="noopener noreferrer"
              class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-cream-200 shadow-sm text-sm font-medium text-olive-900 hover:border-gold-500 transition">
             <span class="text-gold-500">★</span>
-            <span><strong>4,97/5</strong> · +60 avaliações · <span class="text-earth-600">Airbnb</span></span>
+            <span><strong>4,97/5</strong> · <span data-i18n="badge_airbnb">+60 avaliações · Airbnb</span></span>
           </a>
           <a href="https://www.booking.com/hotel/pt/quinta-dos-avos-lourenco.pt-pt.html" target="_blank" rel="noopener noreferrer"
              class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-cream-200 shadow-sm text-sm font-medium text-olive-900 hover:border-gold-500 transition">
             <span class="text-gold-500">★</span>
-            <span><strong>9,4/10</strong> · +20 avaliações · <span class="text-earth-600">Booking</span></span>
+            <span><strong>9,4/10</strong> · <span data-i18n="badge_booking">+20 avaliações · Booking</span></span>
           </a>
         </div>
 
@@ -375,11 +374,11 @@
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
               <label for="checkin" data-i18n="label_checkin" class="block text-xs font-semibold uppercase tracking-wider text-earth-600 mb-1.5">Check-in</label>
-              <input id="checkin" type="date" value="2026-12-28" class="w-full px-4 py-3 rounded-xl border border-cream-200 bg-cream-50 text-olive-900 focus:outline-none focus:ring-2 focus:ring-olive-600">
+              <input id="checkin" type="date" class="w-full px-4 py-3 rounded-xl border border-cream-200 bg-cream-50 text-olive-900 focus:outline-none focus:ring-2 focus:ring-olive-600">
             </div>
             <div>
               <label for="checkout" data-i18n="label_checkout" class="block text-xs font-semibold uppercase tracking-wider text-earth-600 mb-1.5">Check-out</label>
-              <input id="checkout" type="date" value="2026-12-29" class="w-full px-4 py-3 rounded-xl border border-cream-200 bg-cream-50 text-olive-900 focus:outline-none focus:ring-2 focus:ring-olive-600">
+              <input id="checkout" type="date" class="w-full px-4 py-3 rounded-xl border border-cream-200 bg-cream-50 text-olive-900 focus:outline-none focus:ring-2 focus:ring-olive-600">
             </div>
           </div>
 
@@ -403,14 +402,13 @@
                 <option value="1">1</option>
                 <option value="2">2</option>
                 <option value="3">3</option>
-                <option value="3">4</option>
-                <option value="3">5</option>
-                <option value="3">6</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
               </select>
             </div>
           </div>
 
-          <!-- Opção de Animais de Estimação -->
           <label class="flex items-center gap-3 p-4 rounded-xl bg-olive-50 border border-olive-100 cursor-pointer hover:bg-olive-100/70 transition">
             <input id="pets" type="checkbox" class="w-5 h-5 rounded accent-olive-800">
             <div>
@@ -419,7 +417,6 @@
             </div>
           </label>
 
-          <!-- Opção de Berço -->
           <label class="flex items-center gap-3 p-4 rounded-xl bg-olive-50 border border-olive-100 cursor-pointer hover:bg-olive-100/70 transition">
             <input id="crib" type="checkbox" class="w-5 h-5 rounded accent-olive-800">
             <div>
@@ -435,7 +432,6 @@
           </div>
         </form>
 
-        <!-- Resumo e CTA WhatsApp -->
         <div class="bg-olive-900 text-cream-50 p-6 sm:p-8 lg:col-span-2 flex flex-col justify-between">
           <div>
             <h3 data-i18n="summary_title" class="font-serif text-xl font-bold text-white mb-5">Resumo da Simulação</h3>
@@ -497,7 +493,7 @@
           <h4 data-i18n="contact_direct_title" class="font-serif text-lg font-bold text-olive-900 mb-1.5">Contactos Diretos</h4>
           <p class="text-sm text-earth-700 leading-relaxed">
             Tel.: <a href="tel:+351960446713" class="hover:underline font-medium text-olive-900">+351 960 446 713</a><br>
-            <span class="text-xs text-earth-600">(Chamada para rede móvel nacional)</span><br>
+            <span class="text-xs text-earth-600" data-i18n="call_note">(Chamada para rede móvel nacional)</span><br>
             Email: <a href="mailto:geral@quintadosavoslourenco.pt" class="hover:underline font-medium text-olive-900">geral@quintadosavoslourenco.pt</a>
           </p>
         </div>
@@ -515,7 +511,7 @@
 
   <!-- ===================== Rodapé ===================== -->
   <footer class="bg-olive-900 text-cream-100/80 py-8 px-4 text-center text-xs sm:text-sm">
-    <p>© 2023–2026 Quinta dos Avós Lourenço · 135447/AL · Sertã, Portugal</p>
+    <p id="footer-copy">© 2023–2027 Quinta dos Avós Lourenço · 135447/AL · Sertã, Portugal</p>
   </footer>
 
   <!-- ===================== Botão Flutuante WhatsApp ===================== -->
@@ -530,29 +526,46 @@
     (() => {
       'use strict';
 
-      const TESTEMUNHOS = [
-        { texto: 'Casa muito agradável e acolhedora, onde adorámos ficar. Pão fresco logo pela manhã e um espaço exterior excelente para os animais.', autor: '— Sónia Lopes, Google (dezembro 2026)' },
-        { texto: 'Tivemos uma estadia incrível e sentimo-nos imediatamente em casa. Comunicação muito atenciosa e fácil e muito acolhedora para animais de estimação.', autor: '— Maria, Airbnb (setembro 2026)' },
-        { texto: 'Estadia agradável numa quinta, muito limpa. Os porcos e o burro adoráveis vêm dar um olá à vedação!', autor: '— Matthew, Airbnb (setembro 2026)' },
-        { texto: 'Uma estadia encantadora numa fazenda com porcos e um burro no campo ao lado da casa! Casa muito limpa. Tudo muito confortável.', autor: '— Victoria Vale, Google (setembro 2026)' },
-        { texto: 'Tudo superou as expectativas: casa impecável, anfitriões atenciosos e animais muito bem cuidados. Ambiente tranquilo; teríamos todo o prazer em voltar!', autor: '— Anna, Booking (julho 2026)' },
-        { texto: 'Fátima recebeu-nos calorosamente. Casa perfeita para cães, com terreno cercado, ótimo aquecimento e um pôr do sol incrível. Voltaremos com prazer!', autor: '— Helmut, Booking (março 2026)' },
-        { texto: 'Estadia perfeita: lugar lindo, casa impecável e anfitriões extremamente simpáticos. Levámos 5 patudos; adoraram o exterior e o A/C. Queremos voltar!', autor: '— Laura, Airbnb (julho 2025)' },
-        { texto: 'Local perfeito para fugir à correria: comodidades excelentes e jardim fantástico. Animais felizes e pão quentinho no portão. Sentimo-nos em casa.', autor: '— Tisha, Airbnb (maio 2025)' },
-        { texto: 'Casa incrivelmente equipada: beleza do antigo com comodidades do presente. Vista incrível. Excelente estadia.', autor: '— Joana, Airbnb (abril 2025)' },
-        { texto: 'Estadia maravilhosa: casa muito limpa, rústica e acolhedora com comodidades modernas. Anfitrião sempre disponível.', autor: '— Beatriz, Airbnb (abril 2025)' },
-        { texto: 'Refúgio na serra para descansar. Pequeno-almoço divinal e anfitriões 24/7. Casa ampla e exterior impecável.', autor: '— Patrícia, Airbnb (fevereiro 2025)' },
-        { texto: 'Propriedade incrível: muito limpa e confortável. Cão e gato felizes. Amei o burro Uva e os porcos Elvis e Shakira.', autor: '— Juliane, Airbnb (setembro 2025)' },
-        { texto: 'Anfitriões afáveis e sempre disponíveis. Casa bem equipada; exterior fantástico e cercado. Pequeno-almoço diário delicioso.', autor: '— Diogo, Airbnb (março 2025)' }
-      ];
+      const TESTEMUNHOS = {
+        pt: [
+          { texto: 'Casa muito agradável e acolhedora, onde adorámos ficar. Pão fresco logo pela manhã e um espaço exterior excelente para os animais.', autor: '— Sónia Lopes, Google (dezembro 2026)' },
+          { texto: 'Tivemos uma estadia incrível e sentimo-nos imediatamente em casa. Comunicação muito atenciosa e fácil e muito acolhedora para animais de estimação.', autor: '— Maria, Airbnb (setembro 2026)' },
+          { texto: 'Estadia agradável numa quinta, muito limpa. Os porcos e o burro adoráveis vêm dar um olá à vedação!', autor: '— Matthew, Airbnb (setembro 2026)' },
+          { texto: 'Uma estadia encantadora numa fazenda com porcos e um burro no campo ao lado da casa! Casa muito limpa. Tudo muito confortável.', autor: '— Victoria Vale, Google (setembro 2026)' },
+          { texto: 'Tudo superou as expectativas: casa impecável, anfitriões atenciosos e animais muito bem cuidados. Ambiente tranquilo; teríamos todo o prazer em voltar!', autor: '— Anna, Booking (julho 2026)' },
+          { texto: 'Fátima recebeu-nos calorosamente. Casa perfeita para cães, com terreno cercado, ótimo aquecimento e um pôr do sol incrível. Voltaremos com prazer!', autor: '— Helmut, Booking (março 2026)' },
+          { texto: 'Estadia perfeita: lugar lindo, casa impecável e anfitriões extremamente simpáticos. Levámos 5 patudos; adoraram o exterior e o A/C. Queremos voltar!', autor: '— Laura, Airbnb (julho 2025)' },
+          { texto: 'Local perfeito para fugir à correria: comodidades excelentes e jardim fantástico. Animais felizes e pão quentinho no portão. Sentimo-nos em casa.', autor: '— Tisha, Airbnb (maio 2025)' },
+          { texto: 'Casa incrivelmente equipada: beleza do antigo com comodidades do presente. Vista incrível. Excelente estadia.', autor: '— Joana, Airbnb (abril 2025)' },
+          { texto: 'Estadia maravilhosa: casa muito limpa, rústica e acolhedora com comodidades modernas. Anfitrião sempre disponível.', autor: '— Beatriz, Airbnb (abril 2025)' },
+          { texto: 'Refúgio na serra para descansar. Pequeno-almoço divinal e anfitriões 24/7. Casa ampla e exterior impecável.', autor: '— Patrícia, Airbnb (fevereiro 2025)' },
+          { texto: 'Propriedade incrível: muito limpa e confortável. Cão e gato felizes. Amei o burro Uva e os porcos Elvis e Shakira.', autor: '— Juliane, Airbnb (setembro 2025)' },
+          { texto: 'Anfitriões afáveis e sempre disponíveis. Casa bem equipada; exterior fantástico e cercado. Pequeno-almoço diário delicioso.', autor: '— Diogo, Airbnb (março 2025)' }
+        ],
+        en: [
+          { texto: 'Very pleasant and welcoming house where we loved staying. Fresh bread in the morning and great outdoor space for pets.', autor: '— Sónia Lopes, Google (December 2026)' },
+          { texto: 'We had an amazing stay and felt at home right away. Very attentive communication and super pet-friendly.', autor: '— Maria, Airbnb (September 2026)' },
+          { texto: 'Nice stay on a very clean farm. The lovely pigs and donkey come over to say hi by the fence!', autor: '— Matthew, Airbnb (September 2026)' },
+          { texto: 'Charming farm stay with pigs and a donkey right next to the house! Spotless and very comfortable.', autor: '— Victoria Vale, Google (September 2026)' },
+          { texto: 'Everything exceeded expectations: immaculate house, caring hosts and well-kept animals. Peaceful atmosphere—we would love to return!', autor: '— Anna, Booking (July 2026)' },
+          { texto: 'Fátima gave us a warm welcome. Perfect for dogs with fenced grounds, great heating and amazing sunsets.', autor: '— Helmut, Booking (March 2026)' },
+          { texto: 'Perfect stay: gorgeous place, spotless home and very kind hosts. We brought 5 dogs and they loved the yard and A/C.', autor: '— Laura, Airbnb (July 2025)' },
+          { texto: 'Ideal escape from the rush: great amenities, wonderful garden, happy animals and warm bread at the gate.', autor: '— Tisha, Airbnb (May 2025)' },
+          { texto: 'Incredibly equipped house: old-world beauty with modern comforts and incredible views.', autor: '— Joana, Airbnb (April 2025)' },
+          { texto: 'Wonderful stay: very clean, rustic and cozy with modern comforts. Host always available.', autor: '— Beatriz, Airbnb (April 2025)' },
+          { texto: 'Mountain retreat to unwind. Delicious breakfast, 24/7 hosts, spacious house and spotless grounds.', autor: '— Patrícia, Airbnb (February 2025)' },
+          { texto: 'Amazing property: clean and comfortable. Happy dog and cat. Loved Uva the donkey and Elvis & Shakira.', autor: '— Juliane, Airbnb (September 2025)' },
+          { texto: 'Friendly, always-available hosts, well-equipped home, fenced grounds and delicious daily breakfast.', autor: '— Diogo, Airbnb (March 2025)' }
+        ]
+      };
 
       const GALERIA = [
-        { cat: 'casa', titulo: 'Casa Principal', img: '/images/casa-principal.webp' },
-        { cat: 'casa', titulo: 'Quartos Luminosos', img: '/images/quartos.webp' },
-        { cat: 'exterior', titulo: 'Terreno & Animais', img: '/images/animais.webp' },
-        { cat: 'exterior', titulo: 'Jardim & Vista', img: '/images/exterior.webp' },
-        { cat: 'pequeno', titulo: 'Pão Quentinho', img: '/images/pequeno-almoco.webp' },
-        { cat: 'pequeno', titulo: 'Produtos Locais', img: '/images/mesa.webp' }
+        { cat: 'casa', titulo: { pt: 'Casa Principal', en: 'Main House' }, img: '/images/casa-principal.webp' },
+        { cat: 'casa', titulo: { pt: 'Quartos Luminosos', en: 'Bright Bedrooms' }, img: '/images/quartos.webp' },
+        { cat: 'exterior', titulo: { pt: 'Terreno & Animais', en: 'Grounds & Animals' }, img: '/images/animais.webp' },
+        { cat: 'exterior', titulo: { pt: 'Jardim & Vista', en: 'Garden & View' }, img: '/images/exterior.webp' },
+        { cat: 'pequeno', titulo: { pt: 'Pão Quentinho', en: 'Warm Bread' }, img: '/images/pequeno-almoco.webp' },
+        { cat: 'pequeno', titulo: { pt: 'Produtos Locais', en: 'Local Produce' }, img: '/images/mesa.webp' }
       ];
 
       const I18N = {
@@ -568,6 +581,7 @@
           feat1_title: 'Conforto e Tradição', feat1_text: 'Cozinha equipada, sala de jantar com lareira, quartos luminosos e ambiente rústico cuidadosamente restaurado com comodidades atuais.',
           feat2_title: 'Natureza em 5 hectares', feat2_text: 'Oliveiras, árvores de fruto, equipamentos agrícolas tradicionais e animais adoráveis que compõem um cenário rural autêntico.',
           feat3_title: 'Sustentabilidade', feat3_text: 'Compromisso com práticas responsáveis, respeito pela comunidade local e produção de azeite e mel biológicos.',
+          badge_airbnb: '+60 avaliações · Airbnb', badge_booking: '+20 avaliações · Booking',
           reviews_eyebrow: 'Avaliações Reais', reviews_title: 'O que dizem os nossos hóspedes', reviews_cta: 'Ver disponibilidade',
           about_eyebrow: 'A Nossa História', about_title: 'Sobre a Quinta dos Avós Lourenço',
           about_intro: 'Um legado familiar transformado em partilha, onde a autenticidade do campo se encontra com o conforto de hoje.',
@@ -593,7 +607,8 @@
           summary_included: 'Incluído', summary_pets: 'Animais', summary_crib: 'Berço', summary_free: 'Grátis',
           summary_total: 'Total estimado', date_error: 'A data de check-out deve ser posterior ao check-in.',
           btn_whatsapp: 'Pedir reserva no WhatsApp',
-          contact_addr_title: 'Morada', contact_direct_title: 'Contactos Diretos', contact_links_title: 'Plataformas'
+          contact_addr_title: 'Morada', contact_direct_title: 'Contactos Diretos', contact_links_title: 'Plataformas',
+          call_note: '(Chamada para rede móvel nacional)'
         },
         en: {
           nav_home: 'Home', nav_about: 'About', nav_gallery: 'Gallery', nav_contact: 'Contact', nav_book: 'Book',
@@ -607,6 +622,7 @@
           feat1_title: 'Comfort & Tradition', feat1_text: 'Equipped kitchen, dining room with fireplace, bright bedrooms and rustic charm restored with modern amenities.',
           feat2_title: 'Nature in 5 Hectares', feat2_text: 'Olive trees, orchards, traditional farm tools and friendly animals in an authentic rural setting.',
           feat3_title: 'Sustainability', feat3_text: 'Commitment to responsible practices, respect for the local community and organic olive oil and honey.',
+          badge_airbnb: '+60 reviews · Airbnb', badge_booking: '+20 reviews · Booking',
           reviews_eyebrow: 'Verified Reviews', reviews_title: 'What our guests say', reviews_cta: 'Check availability',
           about_eyebrow: 'Our Story', about_title: 'About Quinta dos Avós Lourenço',
           about_intro: 'A family legacy shared with guests, where countryside authenticity meets today’s comfort.',
@@ -632,9 +648,17 @@
           summary_included: 'Included', summary_pets: 'Pets', summary_crib: 'Crib', summary_free: 'Free',
           summary_total: 'Estimated total', date_error: 'Check-out date must be after check-in date.',
           btn_whatsapp: 'Request booking on WhatsApp',
-          contact_addr_title: 'Address', contact_direct_title: 'Direct Contact', contact_links_title: 'Platforms'
+          contact_addr_title: 'Address', contact_direct_title: 'Direct Contact', contact_links_title: 'Platforms',
+          call_note: '(National mobile network call)'
         }
       };
+
+      // Ano atual no rodapé
+      const footerCopy = document.getElementById('footer-copy');
+      if (footerCopy) {
+        const year = Math.max(2027, new Date().getFullYear());
+        footerCopy.textContent = `© 2023–${year} Quinta dos Avós Lourenço · 135447/AL · Sertã, Portugal`;
+      }
 
       // Menu mobile
       const menuBtn = document.getElementById('mobile-menu-btn');
@@ -653,7 +677,19 @@
         });
       }
 
+      // Datas iniciais automáticas (hoje e amanhã)
+      const checkinEl = document.getElementById('checkin');
+      const checkoutEl = document.getElementById('checkout');
+      const toIsoDate = (offsetDays) => {
+        const d = new Date();
+        d.setDate(d.getDate() + offsetDays);
+        return d.toISOString().slice(0, 10);
+      };
+      if (checkinEl && !checkinEl.value) checkinEl.value = toIsoDate(0);
+      if (checkoutEl && !checkoutEl.value) checkoutEl.value = toIsoDate(1);
+
       // Testemunhos
+      let currentLang = 'pt';
       let reviewIdx = 0;
       const reviewStage = document.getElementById('review-stage');
       const reviewText = document.getElementById('review-text');
@@ -661,11 +697,12 @@
       const reviewCounter = document.getElementById('review-counter');
 
       function renderReview(nextIdx) {
-        reviewIdx = (nextIdx + TESTEMUNHOS.length) % TESTEMUNHOS.length;
-        const item = TESTEMUNHOS[reviewIdx];
+        const list = TESTEMUNHOS[currentLang] || TESTEMUNHOS.pt;
+        reviewIdx = (nextIdx + list.length) % list.length;
+        const item = list[reviewIdx];
         if (reviewText) reviewText.textContent = `“${item.texto}”`;
         if (reviewAuthor) reviewAuthor.textContent = item.autor;
-        if (reviewCounter) reviewCounter.textContent = `${reviewIdx + 1} / ${TESTEMUNHOS.length}`;
+        if (reviewCounter) reviewCounter.textContent = `${reviewIdx + 1} / ${list.length}`;
         if (reviewStage) {
           reviewStage.classList.remove('slide-fade');
           void reviewStage.offsetWidth;
@@ -681,7 +718,6 @@
         const el = document.getElementById(id);
         if (el) el.addEventListener('click', () => renderReview(reviewIdx + 1));
       });
-      renderReview(0);
 
       // Galeria filtrável
       const galleryGrid = document.getElementById('gallery-grid');
@@ -693,6 +729,7 @@
         const items = activeFilter === 'all' ? GALERIA : GALERIA.filter((g) => g.cat === activeFilter);
         galleryGrid.innerHTML = '';
         items.forEach((item) => {
+          const titulo = item.titulo[currentLang] || item.titulo.pt;
           const card = document.createElement('figure');
           card.className = 'bg-white rounded-2xl overflow-hidden border border-cream-200 shadow-sm';
 
@@ -701,20 +738,20 @@
 
           const img = document.createElement('img');
           img.src = item.img;
-          img.alt = item.titulo;
+          img.alt = titulo;
           img.loading = 'lazy';
           img.className = 'w-full h-full object-cover';
           img.addEventListener('error', () => {
             img.remove();
             media.classList.add('flex', 'items-center', 'justify-center', 'text-xs', 'text-earth-600', 'p-4', 'text-center');
-            media.textContent = item.titulo;
+            media.textContent = titulo;
           });
 
           media.appendChild(img);
 
           const cap = document.createElement('figcaption');
           cap.className = 'px-4 py-3 text-sm font-medium text-olive-900';
-          cap.textContent = item.titulo;
+          cap.textContent = titulo;
 
           card.append(media, cap);
           galleryGrid.appendChild(card);
@@ -735,15 +772,12 @@
           renderGallery();
         });
       });
-      renderGallery();
 
       // Simulador de reservas + PT/EN + WhatsApp
       const BASE_RATE = 137;
       const EXTRA_ADULT_RATE = 35;
       const WA_NUMBER = '351960446713';
 
-      const checkinEl = document.getElementById('checkin');
-      const checkoutEl = document.getElementById('checkout');
       const adultsEl = document.getElementById('adults');
       const childrenEl = document.getElementById('children');
       const petsEl = document.getElementById('pets');
@@ -760,8 +794,6 @@
       const baseOut = document.getElementById('summary-base');
       const extraOut = document.getElementById('summary-extra');
       const totalOut = document.getElementById('summary-total');
-
-      let currentLang = 'pt';
 
       function diffNights(startStr, endStr) {
         if (!startStr || !endStr) return 0;
@@ -856,6 +888,8 @@
           btnEn.classList.toggle('text-white', currentLang === 'en');
           btnEn.classList.toggle('text-olive-900', currentLang !== 'en');
         }
+        renderReview(reviewIdx);
+        renderGallery();
         updateBooking();
       }
 
@@ -870,6 +904,8 @@
       if (btnPt) btnPt.addEventListener('click', () => applyLang('pt'));
       if (btnEn) btnEn.addEventListener('click', () => applyLang('en'));
 
+      renderReview(0);
+      renderGallery();
       updateBooking();
     })();
   </script>
