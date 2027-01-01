@@ -441,13 +441,17 @@
                 <span class="text-cream-100/80" data-i18n="summary_duration">Estadia</span>
                 <span id="summary-nights" class="font-semibold text-white">2 noites</span>
               </div>
-              <div class="flex justify-between">
+              <div id="row-guests-top" class="flex justify-between">
                 <span class="text-cream-100/80" data-i18n="summary_guests">Hóspedes</span>
-                <span id="summary-guests" class="font-semibold text-white">2 hóspedes</span>
+                <span id="summary-guests-top" class="font-semibold text-white">2 hóspedes</span>
               </div>
               <div id="row-children" class="hidden flex justify-between">
                 <span class="text-cream-100/80" data-i18n="summary_children">Crianças (0–4 anos)</span>
                 <span id="summary-children" class="font-medium text-white">0</span>
+              </div>
+              <div id="row-guests-bottom" class="hidden flex justify-between">
+                <span class="text-cream-100/80" data-i18n="summary_guests">Hóspedes</span>
+                <span id="summary-guests-bottom" class="font-semibold text-white">2 hóspedes</span>
               </div>
               <div class="flex justify-between">
                 <span class="text-cream-100/80" data-i18n="summary_base">Base (1–2 adultos)</span>
@@ -607,7 +611,7 @@
           label_crib: 'Preciso de berço', label_crib_sub: 'Gratuito · Sob disponibilidade',
           trust_price: 'Melhor preço garantido em reserva direta', trust_whatsapp: 'Resposta rápida via WhatsApp', trust_cancel: 'Cancelamento flexível',
           summary_title: 'Resumo da Simulação', summary_duration: 'Estadia', summary_guests: 'Hóspedes',
-          summary_children: 'Crianças (0–4 anos)', children_age_suffix: '0–4 anos',
+          summary_children: 'Crianças (0–4 anos)',
           summary_base: 'Base (1–2 adultos)', summary_extra: 'Adultos extra (35 €/noite)', summary_breakfast: 'Pequeno-almoço',
           summary_included: 'Incluído', summary_pets: 'Animais', summary_crib: 'Berço', summary_free: 'Grátis',
           summary_total: 'Total estimado', date_error: 'A estadia mínima é de 2 noites.',
@@ -649,7 +653,7 @@
           label_crib: 'I need a crib', label_crib_sub: 'Free · Subject to availability',
           trust_price: 'Best rate guaranteed when booking direct', trust_whatsapp: 'Fast WhatsApp reply', trust_cancel: 'Flexible cancellation',
           summary_title: 'Booking Summary', summary_duration: 'Stay', summary_guests: 'Guests',
-          summary_children: 'Children (0–4 yrs)', children_age_suffix: '0–4 yrs',
+          summary_children: 'Children (0–4 yrs)',
           summary_base: 'Base (1–2 adults)', summary_extra: 'Extra adults (€35/night)', summary_breakfast: 'Breakfast',
           summary_included: 'Included', summary_pets: 'Pets', summary_crib: 'Crib', summary_free: 'Free',
           summary_total: 'Estimated total', date_error: 'Minimum stay is 2 nights.',
@@ -798,6 +802,8 @@
       const petsEl = document.getElementById('pets');
       const cribEl = document.getElementById('crib');
 
+      const rowGuestsTopEl = document.getElementById('row-guests-top');
+      const rowGuestsBottomEl = document.getElementById('row-guests-bottom');
       const rowChildrenEl = document.getElementById('row-children');
       const rowExtraEl = document.getElementById('row-extra');
       const rowPetsEl = document.getElementById('row-pets');
@@ -806,7 +812,8 @@
       const waBtnEl = document.getElementById('btn-whatsapp-reserve');
 
       const nightsOut = document.getElementById('summary-nights');
-      const guestsOut = document.getElementById('summary-guests');
+      const guestsTopOut = document.getElementById('summary-guests-top');
+      const guestsBottomOut = document.getElementById('summary-guests-bottom');
       const childrenOut = document.getElementById('summary-children');
       const baseOut = document.getElementById('summary-base');
       const extraOut = document.getElementById('summary-extra');
@@ -846,11 +853,11 @@
         if (rowPetsEl) rowPetsEl.classList.toggle('hidden', !hasPets);
         if (rowCribEl) rowCribEl.classList.toggle('hidden', !hasCrib);
 
-        const isEn = currentLang === 'en';
-        const dict = I18N[currentLang] || I18N.pt;
-
-        if (rowChildrenEl) rowChildrenEl.classList.toggle('hidden', children === 0);
-        if (childrenOut) childrenOut.textContent = `${children} (${dict.children_age_suffix})`;
+        const hasChildren = children > 0;
+        if (rowChildrenEl) rowChildrenEl.classList.toggle('hidden', !hasChildren);
+        if (rowGuestsTopEl) rowGuestsTopEl.classList.toggle('hidden', hasChildren);
+        if (rowGuestsBottomEl) rowGuestsBottomEl.classList.toggle('hidden', !hasChildren);
+        if (childrenOut) childrenOut.textContent = String(children);
 
         const extraAdults = Math.max(0, adults - 2);
         const baseTotal = BASE_RATE * nights;
@@ -859,6 +866,7 @@
 
         if (rowExtraEl) rowExtraEl.classList.toggle('hidden', extraAdults === 0);
 
+        const isEn = currentLang === 'en';
         const totalGuests = adults + children;
 
         if (nightsOut) {
@@ -866,11 +874,13 @@
             ? `${nights} ${nights === 1 ? 'night' : 'nights'}`
             : `${nights} ${nights === 1 ? 'noite' : 'noites'}`;
         }
-        if (guestsOut) {
-          guestsOut.textContent = isEn
-            ? `${totalGuests} ${totalGuests === 1 ? 'guest' : 'guests'}`
-            : `${totalGuests} ${totalGuests === 1 ? 'hóspede' : 'hóspedes'}`;
-        }
+
+        const guestsLabel = isEn
+          ? `${totalGuests} ${totalGuests === 1 ? 'guest' : 'guests'}`
+          : `${totalGuests} ${totalGuests === 1 ? 'hóspede' : 'hóspedes'}`;
+        if (guestsTopOut) guestsTopOut.textContent = guestsLabel;
+        if (guestsBottomOut) guestsBottomOut.textContent = guestsLabel;
+
         if (baseOut) baseOut.textContent = `${baseTotal} €`;
         if (extraOut) extraOut.textContent = `${extraTotal} €`;
         if (totalOut) totalOut.textContent = `${grandTotal} €`;
