@@ -439,15 +439,19 @@
             <div class="space-y-3 text-sm border-b border-white/15 pb-5 mb-5">
               <div class="flex justify-between">
                 <span class="text-cream-100/80" data-i18n="summary_duration">Estadia</span>
-                <span id="summary-nights" class="font-semibold text-white">1 noite</span>
+                <span id="summary-nights" class="font-semibold text-white">2 noites</span>
               </div>
               <div class="flex justify-between">
                 <span class="text-cream-100/80" data-i18n="summary_guests">Hóspedes</span>
                 <span id="summary-guests" class="font-semibold text-white">2 hóspedes</span>
               </div>
+              <div id="row-children" class="hidden flex justify-between">
+                <span class="text-cream-100/80" data-i18n="summary_children">Crianças (0–4 anos)</span>
+                <span id="summary-children" class="font-medium text-white">0</span>
+              </div>
               <div class="flex justify-between">
                 <span class="text-cream-100/80" data-i18n="summary_base">Base (1–2 adultos)</span>
-                <span id="summary-base" class="font-medium text-white">137 €</span>
+                <span id="summary-base" class="font-medium text-white">274 €</span>
               </div>
               <div id="row-extra" class="hidden flex justify-between">
                 <span class="text-cream-100/80" data-i18n="summary_extra">Adultos extra (35 €/noite)</span>
@@ -469,9 +473,9 @@
 
             <div class="flex items-baseline justify-between mb-6">
               <span data-i18n="summary_total" class="text-sm text-cream-100/80">Total estimado</span>
-              <span id="summary-total" class="font-serif text-3xl font-bold text-gold-400">137 €</span>
+              <span id="summary-total" class="font-serif text-3xl font-bold text-gold-400">274 €</span>
             </div>
-            <p id="date-error" class="hidden text-xs text-red-300 bg-red-900/40 rounded-lg px-3 py-2 mb-4" data-i18n="date_error">A data de check-out deve ser posterior ao check-in.</p>
+            <p id="date-error" class="hidden text-xs text-red-300 bg-red-900/40 rounded-lg px-3 py-2 mb-4" data-i18n="date_error">A estadia mínima é de 2 noites.</p>
           </div>
 
           <a id="btn-whatsapp-reserve" href="https://wa.me/351960446713" target="_blank" rel="noopener noreferrer"
@@ -603,9 +607,10 @@
           label_crib: 'Preciso de berço', label_crib_sub: 'Gratuito · Sob disponibilidade',
           trust_price: 'Melhor preço garantido em reserva direta', trust_whatsapp: 'Resposta rápida via WhatsApp', trust_cancel: 'Cancelamento flexível',
           summary_title: 'Resumo da Simulação', summary_duration: 'Estadia', summary_guests: 'Hóspedes',
+          summary_children: 'Crianças (0–4 anos)', children_age_suffix: '0–4 anos',
           summary_base: 'Base (1–2 adultos)', summary_extra: 'Adultos extra (35 €/noite)', summary_breakfast: 'Pequeno-almoço',
           summary_included: 'Incluído', summary_pets: 'Animais', summary_crib: 'Berço', summary_free: 'Grátis',
-          summary_total: 'Total estimado', date_error: 'A data de check-out deve ser posterior ao check-in.',
+          summary_total: 'Total estimado', date_error: 'A estadia mínima é de 2 noites.',
           btn_whatsapp: 'Pedir reserva no WhatsApp',
           contact_addr_title: 'Morada', contact_direct_title: 'Contactos Diretos', contact_links_title: 'Plataformas',
           call_note: '(Chamada para rede móvel nacional)'
@@ -644,9 +649,10 @@
           label_crib: 'I need a crib', label_crib_sub: 'Free · Subject to availability',
           trust_price: 'Best rate guaranteed when booking direct', trust_whatsapp: 'Fast WhatsApp reply', trust_cancel: 'Flexible cancellation',
           summary_title: 'Booking Summary', summary_duration: 'Stay', summary_guests: 'Guests',
+          summary_children: 'Children (0–4 yrs)', children_age_suffix: '0–4 yrs',
           summary_base: 'Base (1–2 adults)', summary_extra: 'Extra adults (€35/night)', summary_breakfast: 'Breakfast',
           summary_included: 'Included', summary_pets: 'Pets', summary_crib: 'Crib', summary_free: 'Free',
-          summary_total: 'Estimated total', date_error: 'Check-out date must be after check-in date.',
+          summary_total: 'Estimated total', date_error: 'Minimum stay is 2 nights.',
           btn_whatsapp: 'Request booking on WhatsApp',
           contact_addr_title: 'Address', contact_direct_title: 'Direct Contact', contact_links_title: 'Platforms',
           call_note: '(National mobile network call)'
@@ -677,7 +683,8 @@
         });
       }
 
-      // Datas iniciais automáticas (hoje e amanhã)
+      // Datas iniciais automáticas (mínimo 2 noites)
+      const MIN_NIGHTS = 2;
       const checkinEl = document.getElementById('checkin');
       const checkoutEl = document.getElementById('checkout');
       const toIsoDate = (offsetDays) => {
@@ -685,8 +692,16 @@
         d.setDate(d.getDate() + offsetDays);
         return d.toISOString().slice(0, 10);
       };
+      const addDaysIso = (dateStr, days) => {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
+      };
+
       if (checkinEl && !checkinEl.value) checkinEl.value = toIsoDate(0);
-      if (checkoutEl && !checkoutEl.value) checkoutEl.value = toIsoDate(1);
+      if (checkoutEl && !checkoutEl.value) checkoutEl.value = toIsoDate(MIN_NIGHTS);
+      if (checkinEl && checkoutEl && checkinEl.value) {
+        checkoutEl.min = addDaysIso(checkinEl.value, MIN_NIGHTS);
+      }
 
       // Testemunhos
       let currentLang = 'pt';
@@ -783,6 +798,7 @@
       const petsEl = document.getElementById('pets');
       const cribEl = document.getElementById('crib');
 
+      const rowChildrenEl = document.getElementById('row-children');
       const rowExtraEl = document.getElementById('row-extra');
       const rowPetsEl = document.getElementById('row-pets');
       const rowCribEl = document.getElementById('row-crib');
@@ -791,6 +807,7 @@
 
       const nightsOut = document.getElementById('summary-nights');
       const guestsOut = document.getElementById('summary-guests');
+      const childrenOut = document.getElementById('summary-children');
       const baseOut = document.getElementById('summary-base');
       const extraOut = document.getElementById('summary-extra');
       const totalOut = document.getElementById('summary-total');
@@ -802,6 +819,17 @@
         return Math.round((Date.UTC(ey, em - 1, ed) - Date.UTC(sy, sm - 1, sd)) / 86400000);
       }
 
+      function enforceMinStay(changedField) {
+        if (!checkinEl || !checkoutEl || !checkinEl.value) return;
+        const minCheckout = addDaysIso(checkinEl.value, MIN_NIGHTS);
+        checkoutEl.min = minCheckout;
+        if (!checkoutEl.value || diffNights(checkinEl.value, checkoutEl.value) < MIN_NIGHTS) {
+          if (changedField === 'checkin' || changedField === 'checkout') {
+            checkoutEl.value = minCheckout;
+          }
+        }
+      }
+
       function updateBooking() {
         const checkin = checkinEl ? checkinEl.value : '';
         const checkout = checkoutEl ? checkoutEl.value : '';
@@ -811,12 +839,18 @@
         const hasCrib = Boolean(cribEl && cribEl.checked);
 
         const rawNights = diffNights(checkin, checkout);
-        const invalidDates = rawNights <= 0;
-        const nights = invalidDates ? 1 : rawNights;
+        const invalidDates = rawNights < MIN_NIGHTS;
+        const nights = invalidDates ? MIN_NIGHTS : rawNights;
 
         if (dateErrorEl) dateErrorEl.classList.toggle('hidden', !invalidDates);
         if (rowPetsEl) rowPetsEl.classList.toggle('hidden', !hasPets);
         if (rowCribEl) rowCribEl.classList.toggle('hidden', !hasCrib);
+
+        const isEn = currentLang === 'en';
+        const dict = I18N[currentLang] || I18N.pt;
+
+        if (rowChildrenEl) rowChildrenEl.classList.toggle('hidden', children === 0);
+        if (childrenOut) childrenOut.textContent = `${children} (${dict.children_age_suffix})`;
 
         const extraAdults = Math.max(0, adults - 2);
         const baseTotal = BASE_RATE * nights;
@@ -825,7 +859,6 @@
 
         if (rowExtraEl) rowExtraEl.classList.toggle('hidden', extraAdults === 0);
 
-        const isEn = currentLang === 'en';
         const totalGuests = adults + children;
 
         if (nightsOut) {
@@ -867,6 +900,18 @@
         }
       }
 
+      if (waBtnEl) {
+        waBtnEl.addEventListener('click', (e) => {
+          const checkin = checkinEl ? checkinEl.value : '';
+          const checkout = checkoutEl ? checkoutEl.value : '';
+          if (diffNights(checkin, checkout) < MIN_NIGHTS) {
+            e.preventDefault();
+            enforceMinStay('checkout');
+            updateBooking();
+          }
+        });
+      }
+
       function applyLang(lang) {
         currentLang = lang === 'en' ? 'en' : 'pt';
         document.documentElement.lang = currentLang === 'en' ? 'en' : 'pt-PT';
@@ -893,7 +938,15 @@
         updateBooking();
       }
 
-      [checkinEl, checkoutEl, adultsEl, childrenEl, petsEl, cribEl].forEach((el) => {
+      if (checkinEl) {
+        checkinEl.addEventListener('change', () => { enforceMinStay('checkin'); updateBooking(); });
+        checkinEl.addEventListener('input', () => { enforceMinStay('checkin'); updateBooking(); });
+      }
+      if (checkoutEl) {
+        checkoutEl.addEventListener('change', () => { enforceMinStay('checkout'); updateBooking(); });
+        checkoutEl.addEventListener('input', () => { enforceMinStay('checkout'); updateBooking(); });
+      }
+      [adultsEl, childrenEl, petsEl, cribEl].forEach((el) => {
         if (!el) return;
         el.addEventListener('change', updateBooking);
         el.addEventListener('input', updateBooking);
